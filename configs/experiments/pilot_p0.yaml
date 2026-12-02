@@ -1,0 +1,10 @@
+experiment_id: P0_environment_smoke
+protocol_version: "1.0"
+network: N1_corridor6
+controller: maxpressure
+seeds: [17, 29, 43]
+simulation:
+  begin_s: 0
+  end_s: 4500
+  warmup_s: 900
+  step_length_s: 0.5
