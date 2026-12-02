@@ -5,3 +5,44 @@
 - N1 is for development/tuning; N2 and N3 are for evaluation.
 - Discovery uses common seeds; critical cases are confirmed with independent seeds.
 - No scientific endpoint is changed after the main experiment begins without a new protocol version.
+
+D10 - U-turns are disabled in N1 CORRIDOR-6.
+
+Rationale:
+The experimental corridor does not model legal U-turn movements at
+signalized intersections. netconvert is therefore executed with
+--no-turnarounds true.
+
+Status:
+Frozen for N1 v1.0.
+
+D10 - U-turns disabled in N1 CORRIDOR-6
+
+Decision:
+N1 is built with --no-turnarounds true.
+
+Rationale:
+U-turn movements are outside the scope of the experimental corridor.
+
+Status:
+Frozen for N1 v1.0.
+
+
+D11 - N1 lane connections inferred by netconvert
+
+Decision:
+N1 v1.0 uses netconvert-generated lane-to-lane connections
+instead of an explicit connections.con.xml.
+
+Validation:
+Automated tests verify:
+- no U-turns,
+- three legal movements on internal approaches,
+- expected westbound lane assignment at J3.
+
+Rationale:
+The automatically generated connections match the intended
+two-lane arterial geometry.
+
+Status:
+Frozen unless later behavioral validation reveals a defect.
