@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="N1.net.xml"/>
+        <route-files value="demand_smoke.rou.xml"/>
+    </input>
+
+    <time>
+        <begin value="0"/>
+        <end value="1200"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <output>
+        <tripinfo-output
+            value="output/tripinfo_smoke.xml"/>
+
+        <statistic-output
+            value="output/statistics_smoke.xml"/>
+    </output>
+
+    <report>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</configuration>

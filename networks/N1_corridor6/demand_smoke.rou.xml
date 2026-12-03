@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!--
+        Vehicle type used only for the Phase 4 smoke test.
+        Later we will freeze the definitive behavioral parameters.
+    -->
+    <vType
+        id="passenger_car"
+        vClass="passenger"
+        accel="2.6"
+        decel="4.5"
+        sigma="0.5"
+        tau="1.0"
+        length="5.0"
+        minGap="2.5"
+        maxSpeed="13.89"/>
+
+    <!-- Explicit West -> East route through the full corridor -->
+    <route
+        id="route_W_E"
+        edges="
+            W_J1
+            J1_J2
+            J2_J3
+            J3_J4
+            J4_J5
+            J5_J6
+            J6_E
+        "/>
+
+    <!--
+        Smoke-test demand:
+        300 veh/h during 900 simulated seconds.
+        Expected emitted vehicles: approximately 75.
+    -->
+    <flow
+        id="flow_W_E_smoke"
+        type="passenger_car"
+        route="route_W_E"
+        begin="0"
+        end="900"
+        vehsPerHour="300"/>
+
+</routes>

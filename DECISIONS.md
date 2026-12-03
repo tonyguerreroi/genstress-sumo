@@ -76,3 +76,19 @@ the final Fixed-Time baseline for the Paper 1 experiments.
 Status:
 Phase structure frozen.
 Green split provisional.
+
+
+D13 - Explicit seeds for demand validation
+
+Decision:
+All validation simulations use an explicit SUMO seed.
+
+Initial engineering seed:
+17
+
+Rationale:
+The SUMO default is deterministic, but explicit seeds improve
+experimental traceability and avoid dependence on implicit defaults.
+
+Status:
+Frozen for engineering validation.
