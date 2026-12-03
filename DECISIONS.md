@@ -46,3 +46,33 @@ two-lane arterial geometry.
 
 Status:
 Frozen unless later behavioral validation reveals a defect.
+
+
+D12 - N1 traffic signal phase structure
+
+Decision:
+All six signalized intersections use the same six-phase structure:
+
+0. EW green
+1. EW yellow
+2. all-red
+3. NS green
+4. NS yellow
+5. all-red
+
+Yellow duration = 3 s.
+All-red duration = 1 s.
+
+Permissive left turns retain the g/G relationships generated
+and validated by SUMO.
+
+Current engineering green times:
+EW = 30 s
+NS = 20 s
+
+These green durations are provisional and are NOT frozen as
+the final Fixed-Time baseline for the Paper 1 experiments.
+
+Status:
+Phase structure frozen.
+Green split provisional.

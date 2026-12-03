@@ -7,6 +7,7 @@ echo ========================================
 netconvert ^
   --node-files nodes.nod.xml ^
   --edge-files edges.edg.xml ^
+  --tllogic-files tls.tll.xml ^
   --no-turnarounds true ^
   --output-file N1.net.xml
 

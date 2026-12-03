@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<tlLogics
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://sumo.dlr.de/xsd/tllogic_file.xsd">
+
+    <!-- ================================================== -->
+    <!-- J1 -->
+    <!-- ================================================== -->
+
+    <tlLogic
+        id="J1"
+        type="static"
+        programID="0"
+        offset="0">
+
+        <phase duration="30"
+               state="rrrGGGgrrrGGGg"/>
+
+        <phase duration="3"
+               state="rrryyyyrrryyyy"/>
+
+        <phase duration="1"
+               state="rrrrrrrrrrrrrr"/>
+
+        <phase duration="20"
+               state="GGgrrrrGGgrrrr"/>
+
+        <phase duration="3"
+               state="yyyrrrryyyrrrr"/>
+
+        <phase duration="1"
+               state="rrrrrrrrrrrrrr"/>
+
+    </tlLogic>
+
+
+    <!-- ================================================== -->
+    <!-- J2 -->
+    <!-- ================================================== -->
+
+    <tlLogic
+        id="J2"
+        type="static"
+        programID="0"
+        offset="0">
+
+        <phase duration="30"
+               state="rrrGGGgrrrGGGg"/>
+
+        <phase duration="3"
+               state="rrryyyyrrryyyy"/>
+
+        <phase duration="1"
+               state="rrrrrrrrrrrrrr"/>
+
+        <phase duration="20"
+               state="GGgrrrrGGgrrrr"/>
+
+        <phase duration="3"
+               state="yyyrrrryyyrrrr"/>
+
+        <phase duration="1"
+               state="rrrrrrrrrrrrrr"/>
+
+    </tlLogic>
+
+
+    <!-- ================================================== -->
+    <!-- J3 -->
+    <!-- ================================================== -->
+
+    <tlLogic
+        id="J3"
+        type="static"
+        programID="0"
+        offset="0">
+
+        <phase duration="30"
+               state="rrrGGGgrrrGGGg"/>
+
+        <phase duration="3"
+               state="rrryyyyrrryyyy"/>
+
+        <phase duration="1"
+               state="rrrrrrrrrrrrrr"/>
+
+        <phase duration="20"
+               state="GGgrrrrGGgrrrr"/>
+
+        <phase duration="3"
+               state="yyyrrrryyyrrrr"/>
+
+        <phase duration="1"
+               state="rrrrrrrrrrrrrr"/>
+
+    </tlLogic>
+
+
+    <!-- ================================================== -->
+    <!-- J4 -->
+    <!-- ================================================== -->
+
+    <tlLogic
+        id="J4"
+        type="static"
+        programID="0"
+        offset="0">
+
+        <phase duration="30"
+               state="rrrGGGgrrrGGGg"/>
+
+        <phase duration="3"
+               state="rrryyyyrrryyyy"/>
+
+        <phase duration="1"
+               state="rrrrrrrrrrrrrr"/>
+
+        <phase duration="20"
+               state="GGgrrrrGGgrrrr"/>
+
+        <phase duration="3"
+               state="yyyrrrryyyrrrr"/>
+
+        <phase duration="1"
+               state="rrrrrrrrrrrrrr"/>
+
+    </tlLogic>
+
+
+    <!-- ================================================== -->
+    <!-- J5 -->
+    <!-- ================================================== -->
+
+    <tlLogic
+        id="J5"
+        type="static"
+        programID="0"
+        offset="0">
+
+        <phase duration="30"
+               state="rrrGGGgrrrGGGg"/>
+
+        <phase duration="3"
+               state="rrryyyyrrryyyy"/>
+
+        <phase duration="1"
+               state="rrrrrrrrrrrrrr"/>
+
+        <phase duration="20"
+               state="GGgrrrrGGgrrrr"/>
+
+        <phase duration="3"
+               state="yyyrrrryyyrrrr"/>
+
+        <phase duration="1"
+               state="rrrrrrrrrrrrrr"/>
+
+    </tlLogic>
+
+
+    <!-- ================================================== -->
+    <!-- J6 -->
+    <!-- ================================================== -->
+
+    <tlLogic
+        id="J6"
+        type="static"
+        programID="0"
+        offset="0">
+
+        <phase duration="30"
+               state="rrrGGGgrrrGGGg"/>
+
+        <phase duration="3"
+               state="rrryyyyrrryyyy"/>
+
+        <phase duration="1"
+               state="rrrrrrrrrrrrrr"/>
+
+        <phase duration="20"
+               state="GGgrrrrGGgrrrr"/>
+
+        <phase duration="3"
+               state="yyyrrrryyyrrrr"/>
+
+        <phase duration="1"
+               state="rrrrrrrrrrrrrr"/>
+
+    </tlLogic>
+
+</tlLogics>

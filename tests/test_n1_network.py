@@ -239,3 +239,105 @@ def test_j3_west_approach_lane_assignment():
     }
 
     assert connections == expected
+
+def test_j3_has_expected_number_of_controlled_links():
+    net = sumolib.net.readNet(
+    str(NET_FILE),
+    withPrograms=True,
+    )
+
+    tls = net.getTLS("J3")
+
+    assert len(tls.getConnections()) == 14
+
+def test_all_tls_have_six_phases():
+    net = sumolib.net.readNet(
+        str(NET_FILE),
+        withPrograms=True,
+    )
+
+    for junction_id in [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6",
+    ]:
+        tls = net.getTLS(junction_id)
+
+        program = tls.getPrograms()["0"]
+
+        assert len(program.getPhases()) == 6
+
+def test_tls_phase_durations():
+    net = sumolib.net.readNet(
+        str(NET_FILE),
+        withPrograms=True,
+    )
+
+    expected_durations = [
+        30,
+        3,
+        1,
+        20,
+        3,
+        1,
+    ]
+
+    for junction_id in [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6",
+    ]:
+        program = (
+            net
+            .getTLS(junction_id)
+            .getPrograms()["0"]
+        )
+
+        actual = [
+            phase.duration
+            for phase in program.getPhases()
+        ]
+
+        assert actual == expected_durations
+
+def test_tls_phase_states():
+    net = sumolib.net.readNet(
+        str(NET_FILE),
+        withPrograms=True,
+    )
+
+    expected_states = [
+        "rrrGGGgrrrGGGg",
+        "rrryyyyrrryyyy",
+        "rrrrrrrrrrrrrr",
+        "GGgrrrrGGgrrrr",
+        "yyyrrrryyyrrrr",
+        "rrrrrrrrrrrrrr",
+    ]
+
+    for junction_id in [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6",
+    ]:
+        program = (
+            net
+            .getTLS(junction_id)
+            .getPrograms()["0"]
+        )
+
+        actual = [
+            phase.state
+            for phase in program.getPhases()
+        ]
+
+        assert actual == expected_states

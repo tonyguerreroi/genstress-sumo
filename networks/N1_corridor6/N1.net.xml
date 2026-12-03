@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-02T13:37:00.622455-06:00 by Eclipse SUMO netconvert 1.28.0
+<!-- generated on 2026-12-02T14:04:52.269060-06:00 by Eclipse SUMO netconvert 1.28.0
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="nodes.nod.xml"/>
         <edge-files value="edges.edg.xml"/>
+        <tllogic-files value="tls.tll.xml"/>
     </input>
 
     <output>
@@ -454,40 +455,52 @@
     </edge>
 
     <tlLogic id="J1" type="static" programID="0" offset="0">
-        <phase duration="42" state="rrrGGGgrrrGGGg"/>
+        <phase duration="30" state="rrrGGGgrrrGGGg"/>
         <phase duration="3"  state="rrryyyyrrryyyy"/>
-        <phase duration="42" state="GGgrrrrGGgrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrr"/>
+        <phase duration="20" state="GGgrrrrGGgrrrr"/>
         <phase duration="3"  state="yyyrrrryyyrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrr"/>
     </tlLogic>
     <tlLogic id="J2" type="static" programID="0" offset="0">
-        <phase duration="42" state="rrrGGGgrrrGGGg"/>
+        <phase duration="30" state="rrrGGGgrrrGGGg"/>
         <phase duration="3"  state="rrryyyyrrryyyy"/>
-        <phase duration="42" state="GGgrrrrGGgrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrr"/>
+        <phase duration="20" state="GGgrrrrGGgrrrr"/>
         <phase duration="3"  state="yyyrrrryyyrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrr"/>
     </tlLogic>
     <tlLogic id="J3" type="static" programID="0" offset="0">
-        <phase duration="42" state="rrrGGGgrrrGGGg"/>
+        <phase duration="30" state="rrrGGGgrrrGGGg"/>
         <phase duration="3"  state="rrryyyyrrryyyy"/>
-        <phase duration="42" state="GGgrrrrGGgrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrr"/>
+        <phase duration="20" state="GGgrrrrGGgrrrr"/>
         <phase duration="3"  state="yyyrrrryyyrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrr"/>
     </tlLogic>
     <tlLogic id="J4" type="static" programID="0" offset="0">
-        <phase duration="42" state="rrrGGGgrrrGGGg"/>
+        <phase duration="30" state="rrrGGGgrrrGGGg"/>
         <phase duration="3"  state="rrryyyyrrryyyy"/>
-        <phase duration="42" state="GGgrrrrGGgrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrr"/>
+        <phase duration="20" state="GGgrrrrGGgrrrr"/>
         <phase duration="3"  state="yyyrrrryyyrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrr"/>
     </tlLogic>
     <tlLogic id="J5" type="static" programID="0" offset="0">
-        <phase duration="42" state="rrrGGGgrrrGGGg"/>
+        <phase duration="30" state="rrrGGGgrrrGGGg"/>
         <phase duration="3"  state="rrryyyyrrryyyy"/>
-        <phase duration="42" state="GGgrrrrGGgrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrr"/>
+        <phase duration="20" state="GGgrrrrGGgrrrr"/>
         <phase duration="3"  state="yyyrrrryyyrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrr"/>
     </tlLogic>
     <tlLogic id="J6" type="static" programID="0" offset="0">
-        <phase duration="42" state="rrrGGGgrrrGGGg"/>
+        <phase duration="30" state="rrrGGGgrrrGGGg"/>
         <phase duration="3"  state="rrryyyyrrryyyy"/>
-        <phase duration="42" state="GGgrrrrGGgrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrr"/>
+        <phase duration="20" state="GGgrrrrGGgrrrr"/>
         <phase duration="3"  state="yyyrrrryyyrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrr"/>
     </tlLogic>
 
     <junction id="E" type="dead_end" x="2800.00" y="400.00" incLanes="J6_E_0 J6_E_1" intLanes="" shape="2800.00,400.00 2800.00,393.60 2800.00,400.00"/>
