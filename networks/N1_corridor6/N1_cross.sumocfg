@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <!-- ================================================== -->
+    <!-- INPUT -->
+    <!-- ================================================== -->
+
+    <input>
+
+        <net-file
+            value="N1.net.xml"/>
+
+        <route-files
+            value="demand_cross.rou.xml"/>
+
+    </input>
+
+
+    <!-- ================================================== -->
+    <!-- TIME -->
+    <!-- ================================================== -->
+
+    <time>
+
+        <begin value="0"/>
+
+        <end value="1500"/>
+
+        <step-length value="0.5"/>
+
+    </time>
+
+
+    <!-- ================================================== -->
+    <!-- RANDOMNESS -->
+    <!-- ================================================== -->
+
+    <random_number>
+
+        <seed value="17"/>
+
+    </random_number>
+
+
+    <!-- ================================================== -->
+    <!-- OUTPUT -->
+    <!-- ================================================== -->
+
+    <output>
+
+        <tripinfo-output
+            value="output/tripinfo_cross.xml"/>
+
+        <statistic-output
+            value="output/statistics_cross.xml"/>
+
+        <summary-output
+            value="output/summary_cross.xml"/>
+
+    </output>
+
+
+    <!-- ================================================== -->
+    <!-- REPORT -->
+    <!-- ================================================== -->
+
+    <report>
+
+        <duration-log.statistics
+            value="true"/>
+
+        <no-step-log
+            value="true"/>
+
+    </report>
+
+</configuration>
