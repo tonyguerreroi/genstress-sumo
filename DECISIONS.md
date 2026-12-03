@@ -92,3 +92,58 @@ experimental traceability and avoid dependence on implicit defaults.
 
 Status:
 Frozen for engineering validation.
+
+
+D14 - Turning movement smoke test at J3
+
+Decision:
+J3 turning behavior was validated using four route distributions,
+one for each approach.
+
+Validation turning proportions:
+Right   = 0.15
+Through = 0.70
+Left    = 0.15
+
+The routeDistribution mechanism is accepted for behavioral
+validation but will not define the final nominal OD0 demand.
+
+The nominal OD0 will use explicit movement flows to make
+turning proportions controlled and auditable.
+
+Seed used for turning smoke test:
+17
+
+Result:
+All 12 movements were successfully observed and classified.
+240/240 vehicles were analyzed.
+
+Status:
+Validated.
+
+
+D15 - N1 nominal demand OD0 v1
+
+Demand window:
+1200 s
+
+Entry demand:
+W = 360 veh/h
+E = 360 veh/h
+
+N1...N6 = 120 veh/h each
+S1...S6 = 120 veh/h each
+
+Turning structure:
+15% right
+70% through
+15% left
+
+Expected demand:
+720 vehicles.
+
+OD0 uses deterministic departure schedules and exact
+movement counts.
+
+Status:
+Frozen as the engineering nominal demand for N1.

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- ================================================== -->
+    <!-- VEHICLE TYPE -->
+    <!-- ================================================== -->
+
+    <vType
+        id="passenger_car"
+        vClass="passenger"
+        accel="2.6"
+        decel="4.5"
+        sigma="0.5"
+        tau="1.0"
+        length="5.0"
+        minGap="2.5"
+        maxSpeed="13.89"/>
+
+
+    <!-- ================================================== -->
+    <!-- WEST APPROACH: J2 -> J3 -->
+    <!-- ================================================== -->
+
+    <routeDistribution id="rd_W_J3">
+
+        <!-- Right turn -->
+        <route
+            id="r_W_right"
+            edges="J2_J3 J3_S3"
+            probability="0.15"/>
+
+        <!-- Through -->
+        <route
+            id="r_W_through"
+            edges="J2_J3 J3_J4"
+            probability="0.70"/>
+
+        <!-- Left turn -->
+        <route
+            id="r_W_left"
+            edges="J2_J3 J3_N3"
+            probability="0.15"/>
+
+    </routeDistribution>
+
+
+    <!-- ================================================== -->
+    <!-- EAST APPROACH: J4 -> J3 -->
+    <!-- ================================================== -->
+
+    <routeDistribution id="rd_E_J3">
+
+        <!-- Right turn -->
+        <route
+            id="r_E_right"
+            edges="J4_J3 J3_N3"
+            probability="0.15"/>
+
+        <!-- Through -->
+        <route
+            id="r_E_through"
+            edges="J4_J3 J3_J2"
+            probability="0.70"/>
+
+        <!-- Left turn -->
+        <route
+            id="r_E_left"
+            edges="J4_J3 J3_S3"
+            probability="0.15"/>
+
+    </routeDistribution>
+
+
+    <!-- ================================================== -->
+    <!-- NORTH APPROACH: N3 -> J3 -->
+    <!-- ================================================== -->
+
+    <routeDistribution id="rd_N_J3">
+
+        <!-- Right turn -->
+        <route
+            id="r_N_right"
+            edges="N3_J3 J3_J2"
+            probability="0.15"/>
+
+        <!-- Through -->
+        <route
+            id="r_N_through"
+            edges="N3_J3 J3_S3"
+            probability="0.70"/>
+
+        <!-- Left turn -->
+        <route
+            id="r_N_left"
+            edges="N3_J3 J3_J4"
+            probability="0.15"/>
+
+    </routeDistribution>
+
+
+    <!-- ================================================== -->
+    <!-- SOUTH APPROACH: S3 -> J3 -->
+    <!-- ================================================== -->
+
+    <routeDistribution id="rd_S_J3">
+
+        <!-- Right turn -->
+        <route
+            id="r_S_right"
+            edges="S3_J3 J3_J4"
+            probability="0.15"/>
+
+        <!-- Through -->
+        <route
+            id="r_S_through"
+            edges="S3_J3 J3_N3"
+            probability="0.70"/>
+
+        <!-- Left turn -->
+        <route
+            id="r_S_left"
+            edges="S3_J3 J3_J2"
+            probability="0.15"/>
+
+    </routeDistribution>
+
+
+    <!-- ================================================== -->
+    <!-- FLOWS -->
+    <!-- ================================================== -->
+
+    <flow
+        id="flow_W_J3"
+        type="passenger_car"
+        route="rd_W_J3"
+        begin="0"
+        end="900"
+        vehsPerHour="240"
+        departLane="best"
+        color="0,0,1"/>
+
+    <flow
+        id="flow_E_J3"
+        type="passenger_car"
+        route="rd_E_J3"
+        begin="0"
+        end="900"
+        vehsPerHour="240"
+        departLane="best"
+        color="1,0,0"/>
+
+    <flow
+        id="flow_N_J3"
+        type="passenger_car"
+        route="rd_N_J3"
+        begin="0"
+        end="900"
+        vehsPerHour="240"
+        departLane="best"
+        color="0,1,0"/>
+
+    <flow
+        id="flow_S_J3"
+        type="passenger_car"
+        route="rd_S_J3"
+        begin="0"
+        end="900"
+        vehsPerHour="240"
+        departLane="best"
+        color="1,0.5,0"/>
+
+</routes>

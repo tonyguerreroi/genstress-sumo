@@ -1,0 +1,998 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T12:39:31.720533-06:00 by Eclipse SUMO sumo 1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="networks\N1_corridor6\N1.net.xml"/>
+        <route-files value="networks\N1_corridor6\demand_turns_j3.rou.xml"/>
+    </input>
+
+    <output>
+        <summary-output value="networks\N1_corridor6\output/summary_turns_j3.xml"/>
+        <tripinfo-output value="networks\N1_corridor6\output/tripinfo_turns_j3.xml"/>
+        <vehroute-output value="networks\N1_corridor6\output/vehroute_turns_j3.xml"/>
+        <vehroute-output.sorted value="true"/>
+        <statistic-output value="networks\N1_corridor6\output/statistics_turns_j3.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="1200"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <report>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="17"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="flow_W_J3.0" type="passenger_car" depart="0.00" departLane="0" color="blue" arrival="58.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.0" type="passenger_car" depart="0.00" departLane="0" color="red" arrival="57.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.0" type="passenger_car" depart="0.00" departLane="0" color="green" arrival="72.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.0" type="passenger_car" depart="0.00" departLane="0" color="orange" arrival="70.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.1" type="passenger_car" depart="15.00" departLane="1" color="blue" arrival="90.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.1" type="passenger_car" depart="15.00" departLane="1" color="red" arrival="116.00">
+        <route edges="J4_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.1" type="passenger_car" depart="15.00" departLane="0" color="green" arrival="87.00">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.1" type="passenger_car" depart="15.00" departLane="0" color="orange" arrival="86.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.2" type="passenger_car" depart="30.00" departLane="1" color="blue" arrival="92.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.2" type="passenger_car" depart="30.00" departLane="0" color="red" arrival="88.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.2" type="passenger_car" depart="30.00" departLane="0" color="green" arrival="131.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.2" type="passenger_car" depart="30.00" departLane="0" color="orange" arrival="123.50">
+        <route edges="S3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.3" type="passenger_car" depart="45.00" departLane="1" color="blue" arrival="104.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.3" type="passenger_car" depart="45.00" departLane="1" color="red" arrival="119.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.3" type="passenger_car" depart="45.00" departLane="0" color="green" arrival="133.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.3" type="passenger_car" depart="45.00" departLane="0" color="orange" arrival="134.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.4" type="passenger_car" depart="60.00" departLane="0" color="blue" arrival="123.00">
+        <route edges="J2_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.4" type="passenger_car" depart="60.00" departLane="1" color="red" arrival="163.00">
+        <route edges="J4_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.4" type="passenger_car" depart="60.00" departLane="0" color="green" arrival="140.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.4" type="passenger_car" depart="60.00" departLane="0" color="orange" arrival="134.00">
+        <route edges="S3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.5" type="passenger_car" depart="75.00" departLane="1" color="blue" arrival="171.00">
+        <route edges="J2_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.5" type="passenger_car" depart="75.00" departLane="0" color="red" arrival="148.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.5" type="passenger_car" depart="75.00" departLane="0" color="green" arrival="183.50">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.5" type="passenger_car" depart="75.00" departLane="0" color="orange" arrival="196.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.6" type="passenger_car" depart="90.00" departLane="1" color="blue" arrival="172.50">
+        <route edges="J2_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.6" type="passenger_car" depart="90.00" departLane="0" color="red" arrival="154.00">
+        <route edges="J4_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.6" type="passenger_car" depart="90.00" departLane="0" color="green" arrival="193.00">
+        <route edges="N3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.6" type="passenger_car" depart="90.00" departLane="0" color="orange" arrival="198.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.7" type="passenger_car" depart="105.00" departLane="0" color="blue" arrival="169.50">
+        <route edges="J2_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.7" type="passenger_car" depart="105.00" departLane="1" color="red" arrival="168.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.7" type="passenger_car" depart="105.00" departLane="0" color="green" arrival="202.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.7" type="passenger_car" depart="105.00" departLane="0" color="orange" arrival="200.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.8" type="passenger_car" depart="120.00" departLane="1" color="blue" arrival="208.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.8" type="passenger_car" depart="120.00" departLane="0" color="red" arrival="212.50">
+        <route edges="J4_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.8" type="passenger_car" depart="120.00" departLane="0" color="green" arrival="204.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.8" type="passenger_car" depart="120.00" departLane="0" color="orange" arrival="202.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.9" type="passenger_car" depart="135.00" departLane="1" color="blue" arrival="207.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.9" type="passenger_car" depart="135.00" departLane="1" color="red" arrival="206.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.9" type="passenger_car" depart="135.00" departLane="0" color="green" arrival="205.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.9" type="passenger_car" depart="135.00" departLane="0" color="orange" arrival="242.50">
+        <route edges="S3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.10" type="passenger_car" depart="150.00" departLane="1" color="blue" arrival="208.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.10" type="passenger_car" depart="150.00" departLane="1" color="red" arrival="208.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.10" type="passenger_car" depart="150.00" departLane="0" color="green" arrival="253.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.10" type="passenger_car" depart="150.00" departLane="0" color="orange" arrival="253.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.11" type="passenger_car" depart="165.00" departLane="1" color="blue" arrival="224.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.11" type="passenger_car" depart="165.00" departLane="0" color="red" arrival="225.00">
+        <route edges="J4_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.11" type="passenger_car" depart="165.00" departLane="0" color="green" arrival="255.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.11" type="passenger_car" depart="165.00" departLane="0" color="orange" arrival="254.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.12" type="passenger_car" depart="180.00" departLane="1" color="blue" arrival="264.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.12" type="passenger_car" depart="180.00" departLane="1" color="red" arrival="265.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.12" type="passenger_car" depart="180.00" departLane="0" color="green" arrival="257.00">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.12" type="passenger_car" depart="180.00" departLane="0" color="orange" arrival="262.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.13" type="passenger_car" depart="195.00" departLane="1" color="blue" arrival="265.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.13" type="passenger_car" depart="195.00" departLane="1" color="red" arrival="264.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.13" type="passenger_car" depart="195.00" departLane="0" color="green" arrival="300.00">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.13" type="passenger_car" depart="195.00" departLane="0" color="orange" arrival="263.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.14" type="passenger_car" depart="210.00" departLane="1" color="blue" arrival="268.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.14" type="passenger_car" depart="210.00" departLane="1" color="red" arrival="268.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.14" type="passenger_car" depart="210.00" departLane="0" color="green" arrival="304.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.14" type="passenger_car" depart="210.00" departLane="0" color="orange" arrival="307.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.15" type="passenger_car" depart="225.00" departLane="1" color="blue" arrival="289.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.15" type="passenger_car" depart="225.00" departLane="1" color="red" arrival="290.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.15" type="passenger_car" depart="225.00" departLane="0" color="green" arrival="308.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.15" type="passenger_car" depart="225.00" departLane="0" color="orange" arrival="309.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.16" type="passenger_car" depart="240.00" departLane="1" color="blue" arrival="322.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.16" type="passenger_car" depart="240.00" departLane="1" color="red" arrival="322.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.16" type="passenger_car" depart="240.00" departLane="0" color="green" arrival="304.00">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.16" type="passenger_car" depart="240.00" departLane="0" color="orange" arrival="305.00">
+        <route edges="S3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.17" type="passenger_car" depart="255.00" departLane="1" color="blue" arrival="322.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.17" type="passenger_car" depart="255.00" departLane="1" color="red" arrival="322.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.17" type="passenger_car" depart="255.00" departLane="0" color="green" arrival="360.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.17" type="passenger_car" depart="255.00" departLane="0" color="orange" arrival="364.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.18" type="passenger_car" depart="270.00" departLane="1" color="blue" arrival="333.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.18" type="passenger_car" depart="270.00" departLane="1" color="red" arrival="328.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.18" type="passenger_car" depart="270.00" departLane="0" color="green" arrival="358.00">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.18" type="passenger_car" depart="270.00" departLane="0" color="orange" arrival="366.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.19" type="passenger_car" depart="285.00" departLane="1" color="blue" arrival="346.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.19" type="passenger_car" depart="285.00" departLane="1" color="red" arrival="356.00">
+        <route edges="J4_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.19" type="passenger_car" depart="285.00" departLane="0" color="green" arrival="380.00">
+        <route edges="N3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.19" type="passenger_car" depart="285.00" departLane="0" color="orange" arrival="367.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.20" type="passenger_car" depart="300.00" departLane="1" color="blue" arrival="386.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.20" type="passenger_car" depart="300.00" departLane="0" color="red" arrival="383.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.20" type="passenger_car" depart="300.00" departLane="0" color="green" arrival="372.50">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.20" type="passenger_car" depart="300.00" departLane="0" color="orange" arrival="375.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.21" type="passenger_car" depart="315.00" departLane="1" color="blue" arrival="388.50">
+        <route edges="J2_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.21" type="passenger_car" depart="315.00" departLane="1" color="red" arrival="381.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.21" type="passenger_car" depart="315.00" departLane="0" color="green" arrival="422.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.21" type="passenger_car" depart="315.00" departLane="0" color="orange" arrival="418.00">
+        <route edges="S3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.22" type="passenger_car" depart="330.00" departLane="0" color="blue" arrival="388.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.22" type="passenger_car" depart="330.00" departLane="1" color="red" arrival="393.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.22" type="passenger_car" depart="330.00" departLane="0" color="green" arrival="429.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.22" type="passenger_car" depart="330.00" departLane="0" color="orange" arrival="416.50">
+        <route edges="S3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.23" type="passenger_car" depart="345.00" departLane="1" color="blue" arrival="417.50">
+        <route edges="J2_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.23" type="passenger_car" depart="345.00" departLane="1" color="red" arrival="404.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.23" type="passenger_car" depart="345.00" departLane="0" color="green" arrival="418.00">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.23" type="passenger_car" depart="345.00" departLane="0" color="orange" arrival="424.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.24" type="passenger_car" depart="360.00" departLane="0" color="blue" arrival="438.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.24" type="passenger_car" depart="360.00" departLane="1" color="red" arrival="448.50">
+        <route edges="J4_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.24" type="passenger_car" depart="360.00" departLane="0" color="green" arrival="434.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.24" type="passenger_car" depart="360.00" departLane="0" color="orange" arrival="430.50">
+        <route edges="S3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.25" type="passenger_car" depart="375.00" departLane="1" color="blue" arrival="438.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.25" type="passenger_car" depart="375.00" departLane="0" color="red" arrival="438.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.25" type="passenger_car" depart="375.00" departLane="0" color="green" arrival="477.00">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.25" type="passenger_car" depart="375.00" departLane="0" color="orange" arrival="478.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.26" type="passenger_car" depart="390.00" departLane="1" color="blue" arrival="448.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.26" type="passenger_car" depart="390.00" departLane="1" color="red" arrival="451.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.26" type="passenger_car" depart="390.00" departLane="0" color="green" arrival="487.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.26" type="passenger_car" depart="390.00" departLane="0" color="orange" arrival="480.00">
+        <route edges="S3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.27" type="passenger_car" depart="405.00" departLane="1" color="blue" arrival="500.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.27" type="passenger_car" depart="405.00" departLane="1" color="red" arrival="465.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.27" type="passenger_car" depart="405.00" departLane="0" color="green" arrival="489.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.27" type="passenger_car" depart="405.00" departLane="0" color="orange" arrival="495.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.28" type="passenger_car" depart="420.00" departLane="0" color="blue" arrival="515.00">
+        <route edges="J2_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.28" type="passenger_car" depart="420.00" departLane="1" color="red" arrival="518.50">
+        <route edges="J4_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.28" type="passenger_car" depart="420.00" departLane="0" color="green" arrival="488.50">
+        <route edges="N3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.28" type="passenger_car" depart="420.00" departLane="0" color="orange" arrival="484.50">
+        <route edges="S3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.29" type="passenger_car" depart="435.00" departLane="0" color="blue" arrival="517.00">
+        <route edges="J2_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.29" type="passenger_car" depart="435.00" departLane="0" color="red" arrival="494.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.29" type="passenger_car" depart="435.00" departLane="0" color="green" arrival="539.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.29" type="passenger_car" depart="435.00" departLane="0" color="orange" arrival="545.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.30" type="passenger_car" depart="450.00" departLane="1" color="blue" arrival="512.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.30" type="passenger_car" depart="450.00" departLane="1" color="red" arrival="510.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.30" type="passenger_car" depart="450.00" departLane="0" color="green" arrival="534.50">
+        <route edges="N3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.30" type="passenger_car" depart="450.00" departLane="0" color="orange" arrival="532.00">
+        <route edges="S3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.31" type="passenger_car" depart="465.00" departLane="1" color="blue" arrival="523.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.31" type="passenger_car" depart="465.00" departLane="1" color="red" arrival="523.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.31" type="passenger_car" depart="465.00" departLane="0" color="green" arrival="535.50">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.31" type="passenger_car" depart="465.00" departLane="0" color="orange" arrival="536.00">
+        <route edges="S3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.32" type="passenger_car" depart="480.00" departLane="1" color="blue" arrival="563.00">
+        <route edges="J2_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.32" type="passenger_car" depart="480.00" departLane="1" color="red" arrival="554.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.32" type="passenger_car" depart="480.00" departLane="0" color="green" arrival="590.50">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.32" type="passenger_car" depart="480.00" departLane="0" color="orange" arrival="603.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.33" type="passenger_car" depart="495.00" departLane="0" color="blue" arrival="554.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.33" type="passenger_car" depart="495.00" departLane="1" color="red" arrival="577.00">
+        <route edges="J4_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.33" type="passenger_car" depart="495.00" departLane="0" color="green" arrival="598.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.33" type="passenger_car" depart="495.00" departLane="0" color="orange" arrival="605.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.34" type="passenger_car" depart="510.00" departLane="1" color="blue" arrival="590.50">
+        <route edges="J2_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.34" type="passenger_car" depart="510.00" departLane="0" color="red" arrival="571.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.34" type="passenger_car" depart="510.00" departLane="0" color="green" arrival="598.50">
+        <route edges="N3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.34" type="passenger_car" depart="510.00" departLane="0" color="orange" arrival="607.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.35" type="passenger_car" depart="525.00" departLane="0" color="blue" arrival="612.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.35" type="passenger_car" depart="525.00" departLane="1" color="red" arrival="613.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.35" type="passenger_car" depart="525.00" departLane="0" color="green" arrival="609.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.35" type="passenger_car" depart="525.00" departLane="0" color="orange" arrival="608.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.36" type="passenger_car" depart="540.00" departLane="1" color="blue" arrival="612.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.36" type="passenger_car" depart="540.00" departLane="1" color="red" arrival="631.50">
+        <route edges="J4_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.36" type="passenger_car" depart="540.00" departLane="0" color="green" arrival="655.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.36" type="passenger_car" depart="540.00" departLane="0" color="orange" arrival="610.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.37" type="passenger_car" depart="555.00" departLane="0" color="blue" arrival="630.00">
+        <route edges="J2_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.37" type="passenger_car" depart="555.00" departLane="0" color="red" arrival="615.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.37" type="passenger_car" depart="555.00" departLane="0" color="green" arrival="659.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.37" type="passenger_car" depart="555.00" departLane="0" color="orange" arrival="650.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.38" type="passenger_car" depart="570.00" departLane="1" color="blue" arrival="637.00">
+        <route edges="J2_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.38" type="passenger_car" depart="570.00" departLane="1" color="red" arrival="630.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.38" type="passenger_car" depart="570.00" departLane="0" color="green" arrival="661.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.38" type="passenger_car" depart="570.00" departLane="0" color="orange" arrival="655.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.39" type="passenger_car" depart="585.00" departLane="0" color="blue" arrival="670.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.39" type="passenger_car" depart="585.00" departLane="1" color="red" arrival="670.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.39" type="passenger_car" depart="585.00" departLane="0" color="green" arrival="663.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.39" type="passenger_car" depart="585.00" departLane="0" color="orange" arrival="665.00">
+        <route edges="S3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.40" type="passenger_car" depart="600.00" departLane="1" color="blue" arrival="672.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.40" type="passenger_car" depart="600.00" departLane="1" color="red" arrival="670.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.40" type="passenger_car" depart="600.00" departLane="0" color="green" arrival="667.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.40" type="passenger_car" depart="600.00" departLane="0" color="orange" arrival="715.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.41" type="passenger_car" depart="615.00" departLane="1" color="blue" arrival="675.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.41" type="passenger_car" depart="615.00" departLane="1" color="red" arrival="672.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.41" type="passenger_car" depart="615.00" departLane="0" color="green" arrival="704.00">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.41" type="passenger_car" depart="615.00" departLane="0" color="orange" arrival="712.00">
+        <route edges="S3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.42" type="passenger_car" depart="630.00" departLane="1" color="blue" arrival="688.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.42" type="passenger_car" depart="630.00" departLane="1" color="red" arrival="690.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.42" type="passenger_car" depart="630.00" departLane="0" color="green" arrival="715.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.42" type="passenger_car" depart="630.00" departLane="0" color="orange" arrival="717.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.43" type="passenger_car" depart="645.00" departLane="1" color="blue" arrival="731.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.43" type="passenger_car" depart="645.00" departLane="1" color="red" arrival="728.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.43" type="passenger_car" depart="645.00" departLane="0" color="green" arrival="720.00">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.43" type="passenger_car" depart="645.00" departLane="0" color="orange" arrival="713.00">
+        <route edges="S3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.44" type="passenger_car" depart="660.00" departLane="1" color="blue" arrival="728.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.44" type="passenger_car" depart="660.00" departLane="1" color="red" arrival="734.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.44" type="passenger_car" depart="660.00" departLane="0" color="green" arrival="772.50">
+        <route edges="N3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.44" type="passenger_car" depart="660.00" departLane="0" color="orange" arrival="776.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.45" type="passenger_car" depart="675.00" departLane="1" color="blue" arrival="733.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.45" type="passenger_car" depart="675.00" departLane="1" color="red" arrival="737.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.45" type="passenger_car" depart="675.00" departLane="0" color="green" arrival="782.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.45" type="passenger_car" depart="675.00" departLane="0" color="orange" arrival="764.50">
+        <route edges="S3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.46" type="passenger_car" depart="690.00" departLane="1" color="blue" arrival="758.50">
+        <route edges="J2_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.46" type="passenger_car" depart="690.00" departLane="1" color="red" arrival="796.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.46" type="passenger_car" depart="690.00" departLane="0" color="green" arrival="785.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.46" type="passenger_car" depart="690.00" departLane="0" color="orange" arrival="777.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.47" type="passenger_car" depart="705.00" departLane="0" color="blue" arrival="786.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.47" type="passenger_car" depart="705.00" departLane="1" color="red" arrival="788.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.47" type="passenger_car" depart="705.00" departLane="0" color="green" arrival="778.50">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.47" type="passenger_car" depart="705.00" departLane="0" color="orange" arrival="779.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.48" type="passenger_car" depart="720.00" departLane="1" color="blue" arrival="820.50">
+        <route edges="J2_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.48" type="passenger_car" depart="720.00" departLane="1" color="red" arrival="788.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.48" type="passenger_car" depart="720.00" departLane="0" color="green" arrival="824.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.48" type="passenger_car" depart="720.00" departLane="0" color="orange" arrival="838.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.49" type="passenger_car" depart="735.00" departLane="0" color="blue" arrival="792.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.49" type="passenger_car" depart="735.00" departLane="0" color="red" arrival="799.00">
+        <route edges="J4_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.49" type="passenger_car" depart="735.00" departLane="0" color="green" arrival="827.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.49" type="passenger_car" depart="735.00" departLane="0" color="orange" arrival="839.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.50" type="passenger_car" depart="750.00" departLane="1" color="blue" arrival="816.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.50" type="passenger_car" depart="750.00" departLane="0" color="red" arrival="812.50">
+        <route edges="J4_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.50" type="passenger_car" depart="750.00" departLane="0" color="green" arrival="829.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.50" type="passenger_car" depart="750.00" departLane="0" color="orange" arrival="841.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.51" type="passenger_car" depart="765.00" departLane="1" color="blue" arrival="845.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.51" type="passenger_car" depart="765.00" departLane="1" color="red" arrival="844.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.51" type="passenger_car" depart="765.00" departLane="0" color="green" arrival="835.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.51" type="passenger_car" depart="765.00" departLane="0" color="orange" arrival="885.50">
+        <route edges="S3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.52" type="passenger_car" depart="780.00" departLane="1" color="blue" arrival="857.00">
+        <route edges="J2_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.52" type="passenger_car" depart="780.00" departLane="1" color="red" arrival="870.00">
+        <route edges="J4_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.52" type="passenger_car" depart="780.00" departLane="0" color="green" arrival="883.00">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.52" type="passenger_car" depart="780.00" departLane="0" color="orange" arrival="889.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.53" type="passenger_car" depart="795.00" departLane="0" color="blue" arrival="862.00">
+        <route edges="J2_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.53" type="passenger_car" depart="795.00" departLane="0" color="red" arrival="872.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.53" type="passenger_car" depart="795.00" departLane="0" color="green" arrival="887.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.53" type="passenger_car" depart="795.00" departLane="0" color="orange" arrival="883.00">
+        <route edges="S3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.54" type="passenger_car" depart="810.00" departLane="1" color="blue" arrival="872.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.54" type="passenger_car" depart="810.00" departLane="1" color="red" arrival="868.00">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.54" type="passenger_car" depart="810.00" departLane="0" color="green" arrival="894.50">
+        <route edges="N3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.54" type="passenger_car" depart="810.00" departLane="0" color="orange" arrival="895.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.55" type="passenger_car" depart="825.00" departLane="1" color="blue" arrival="902.50">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.55" type="passenger_car" depart="825.00" departLane="0" color="red" arrival="902.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.55" type="passenger_car" depart="825.00" departLane="0" color="green" arrival="950.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.55" type="passenger_car" depart="825.00" departLane="0" color="orange" arrival="952.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.56" type="passenger_car" depart="840.00" departLane="1" color="blue" arrival="906.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.56" type="passenger_car" depart="840.00" departLane="1" color="red" arrival="901.50">
+        <route edges="J4_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.56" type="passenger_car" depart="840.00" departLane="0" color="green" arrival="952.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.56" type="passenger_car" depart="840.00" departLane="0" color="orange" arrival="953.50">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.57" type="passenger_car" depart="855.00" departLane="1" color="blue" arrival="937.50">
+        <route edges="J2_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.57" type="passenger_car" depart="855.00" departLane="1" color="red" arrival="917.50">
+        <route edges="J4_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.57" type="passenger_car" depart="855.00" departLane="0" color="green" arrival="940.50">
+        <route edges="N3_J3 J3_J2"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.57" type="passenger_car" depart="855.00" departLane="0" color="orange" arrival="955.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.58" type="passenger_car" depart="870.00" departLane="0" color="blue" arrival="929.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.58" type="passenger_car" depart="870.00" departLane="1" color="red" arrival="940.50">
+        <route edges="J4_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.58" type="passenger_car" depart="870.00" departLane="0" color="green" arrival="955.50">
+        <route edges="N3_J3 J3_S3"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.58" type="passenger_car" depart="870.00" departLane="0" color="orange" arrival="957.00">
+        <route edges="S3_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_W_J3.59" type="passenger_car" depart="885.00" departLane="1" color="blue" arrival="961.00">
+        <route edges="J2_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_E_J3.59" type="passenger_car" depart="885.00" departLane="0" color="red" arrival="965.50">
+        <route edges="J4_J3 J3_N3"/>
+    </vehicle>
+
+    <vehicle id="flow_N_J3.59" type="passenger_car" depart="885.00" departLane="0" color="green" arrival="998.50">
+        <route edges="N3_J3 J3_J4"/>
+    </vehicle>
+
+    <vehicle id="flow_S_J3.59" type="passenger_car" depart="885.00" departLane="0" color="orange" arrival="956.50">
+        <route edges="S3_J3 J3_J4"/>
+    </vehicle>
+
+</routes>
