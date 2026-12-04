@@ -1,0 +1,78 @@
+{
+    "experiment": "N1_FIXEDTIME_OFFSET_CALIBRATION",
+    "selected_split": {
+        "ew_green_s": 40,
+        "ns_green_s": 10
+    },
+    "cycle_s": 58,
+    "junction_spacing_m": 400.0,
+    "free_flow_speed_ms": 13.89,
+    "free_flow_travel_time_s": 28.797696184305256,
+    "half_cycle_s": 29.0,
+    "candidates": [
+        {
+            "candidate": "FT_EW40_NS10_SYNC0",
+            "strategy": "SYNC0",
+            "ew_green_s": 40,
+            "ns_green_s": 10,
+            "cycle_s": 58,
+            "offsets_s": {
+                "J1": 0,
+                "J2": 0,
+                "J3": 0,
+                "J4": 0,
+                "J5": 0,
+                "J6": 0
+            },
+            "file": "networks\\N1_corridor6\\calibration\\fixedtime\\offsets\\programs\\FT_EW40_NS10_SYNC0.add.xml"
+        },
+        {
+            "candidate": "FT_EW40_NS10_SYNC29",
+            "strategy": "SYNC29",
+            "ew_green_s": 40,
+            "ns_green_s": 10,
+            "cycle_s": 58,
+            "offsets_s": {
+                "J1": 29,
+                "J2": 29,
+                "J3": 29,
+                "J4": 29,
+                "J5": 29,
+                "J6": 29
+            },
+            "file": "networks\\N1_corridor6\\calibration\\fixedtime\\offsets\\programs\\FT_EW40_NS10_SYNC29.add.xml"
+        },
+        {
+            "candidate": "FT_EW40_NS10_ALT_A",
+            "strategy": "ALT_A",
+            "ew_green_s": 40,
+            "ns_green_s": 10,
+            "cycle_s": 58,
+            "offsets_s": {
+                "J1": 0,
+                "J2": 29,
+                "J3": 0,
+                "J4": 29,
+                "J5": 0,
+                "J6": 29
+            },
+            "file": "networks\\N1_corridor6\\calibration\\fixedtime\\offsets\\programs\\FT_EW40_NS10_ALT_A.add.xml"
+        },
+        {
+            "candidate": "FT_EW40_NS10_ALT_B",
+            "strategy": "ALT_B",
+            "ew_green_s": 40,
+            "ns_green_s": 10,
+            "cycle_s": 58,
+            "offsets_s": {
+                "J1": 29,
+                "J2": 0,
+                "J3": 29,
+                "J4": 0,
+                "J5": 29,
+                "J6": 0
+            },
+            "file": "networks\\N1_corridor6\\calibration\\fixedtime\\offsets\\programs\\FT_EW40_NS10_ALT_B.add.xml"
+        }
+    ]
+}

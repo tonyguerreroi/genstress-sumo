@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T13:19:01.589745-06:00 by Eclipse SUMO GUI 1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="networks\N1_corridor6\N1.net.xml"/>
+        <route-files value="networks\N1_corridor6\demand_od0.rou.xml"/>
+        <additional-files value="networks\N1_corridor6\detectors_e2.add.xml"/>
+    </input>
+
+    <output>
+        <queue-output value="networks\N1_corridor6\output/queue_fixedtime_od0.xml"/>
+        <queue-output.aggregation value="60"/>
+        <queue-output.percentile value="95"/>
+        <summary-output value="networks\N1_corridor6\output/summary_fixedtime_od0.xml"/>
+        <summary-output.period value="10"/>
+        <tripinfo-output value="networks\N1_corridor6\output/tripinfo_fixedtime_od0.xml"/>
+        <statistic-output value="networks\N1_corridor6\output/statistics_fixedtime_od0.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="2400"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <report>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="17"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<summary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/summary_file.xsd">
+</summary>

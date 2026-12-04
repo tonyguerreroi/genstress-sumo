@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+
+    <!-- ================================================== -->
+    <!-- INPUT -->
+    <!-- ================================================== -->
+
+    <input>
+
+        <net-file
+            value="N1.net.xml"/>
+
+        <route-files
+            value="demand_od0.rou.xml"/>
+
+        <additional-files
+            value="detectors_e2.add.xml"/>
+
+    </input>
+
+
+    <!-- ================================================== -->
+    <!-- TIME -->
+    <!-- ================================================== -->
+
+    <time>
+
+        <begin value="0"/>
+
+        <end value="2400"/>
+
+        <step-length value="0.5"/>
+
+    </time>
+
+
+    <!-- ================================================== -->
+    <!-- RANDOMNESS -->
+    <!-- ================================================== -->
+
+    <random_number>
+
+        <seed value="17"/>
+
+    </random_number>
+
+
+    <!-- ================================================== -->
+    <!-- OUTPUT -->
+    <!-- ================================================== -->
+
+    <output>
+
+        <tripinfo-output
+            value="output/tripinfo_fixedtime_od0.xml"/>
+
+        <summary-output
+            value="output/summary_fixedtime_od0.xml"/>
+
+        <summary-output.period
+            value="10"/>
+
+        <statistic-output
+            value="output/statistics_fixedtime_od0.xml"/>
+
+        <!-- Queue information aggregated every 60 s -->
+
+        <queue-output
+            value="output/queue_fixedtime_od0.xml"/>
+
+        <queue-output.aggregation
+            value="60"/>
+
+        <queue-output.percentile
+            value="95"/>
+
+    </output>
+
+
+    <!-- ================================================== -->
+    <!-- REPORT -->
+    <!-- ================================================== -->
+
+    <report>
+
+        <duration-log.statistics
+            value="true"/>
+
+        <no-step-log
+            value="true"/>
+
+    </report>
+
+</configuration>

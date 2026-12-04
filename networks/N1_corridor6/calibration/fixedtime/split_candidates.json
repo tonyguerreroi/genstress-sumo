@@ -1,0 +1,60 @@
+{
+    "experiment": "N1_FIXEDTIME_SPLIT_CALIBRATION",
+    "cycle_s": 58,
+    "total_green_s": 50,
+    "yellow_s": 3,
+    "all_red_s": 1,
+    "offset_strategy": "SYNC_0",
+    "candidates": [
+        {
+            "candidate": "FT_EW20_NS30",
+            "ew_green_s": 20,
+            "ns_green_s": 30,
+            "yellow_s": 3,
+            "all_red_s": 1,
+            "cycle_s": 58,
+            "offset_strategy": "SYNC_0",
+            "file": "networks\\N1_corridor6\\calibration\\fixedtime\\programs\\FT_EW20_NS30.add.xml"
+        },
+        {
+            "candidate": "FT_EW25_NS25",
+            "ew_green_s": 25,
+            "ns_green_s": 25,
+            "yellow_s": 3,
+            "all_red_s": 1,
+            "cycle_s": 58,
+            "offset_strategy": "SYNC_0",
+            "file": "networks\\N1_corridor6\\calibration\\fixedtime\\programs\\FT_EW25_NS25.add.xml"
+        },
+        {
+            "candidate": "FT_EW30_NS20",
+            "ew_green_s": 30,
+            "ns_green_s": 20,
+            "yellow_s": 3,
+            "all_red_s": 1,
+            "cycle_s": 58,
+            "offset_strategy": "SYNC_0",
+            "file": "networks\\N1_corridor6\\calibration\\fixedtime\\programs\\FT_EW30_NS20.add.xml"
+        },
+        {
+            "candidate": "FT_EW35_NS15",
+            "ew_green_s": 35,
+            "ns_green_s": 15,
+            "yellow_s": 3,
+            "all_red_s": 1,
+            "cycle_s": 58,
+            "offset_strategy": "SYNC_0",
+            "file": "networks\\N1_corridor6\\calibration\\fixedtime\\programs\\FT_EW35_NS15.add.xml"
+        },
+        {
+            "candidate": "FT_EW40_NS10",
+            "ew_green_s": 40,
+            "ns_green_s": 10,
+            "yellow_s": 3,
+            "all_red_s": 1,
+            "cycle_s": 58,
+            "offset_strategy": "SYNC_0",
+            "file": "networks\\N1_corridor6\\calibration\\fixedtime\\programs\\FT_EW40_NS10.add.xml"
+        }
+    ]
+}

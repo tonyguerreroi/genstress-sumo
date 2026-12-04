@@ -1,0 +1,338 @@
+{
+    "network": "N1_corridor6",
+    "detector_type": "E2_laneAreaDetector",
+    "detector_length_m": 150.0,
+    "end_offset_m": 5.0,
+    "period_s": 5,
+    "time_threshold_s": 1.0,
+    "speed_threshold_ms": 1.39,
+    "jam_threshold_m": 10.0,
+    "number_of_approaches": 24,
+    "number_of_detectors": 36,
+    "detectors": [
+        {
+            "id": "E2_W_J1_L0",
+            "group": "ARTERIAL_WE",
+            "approach": "W_J1",
+            "junction": "J1",
+            "lane": "W_J1_0",
+            "lane_index": 0,
+            "lane_length_m": 392.8
+        },
+        {
+            "id": "E2_W_J1_L1",
+            "group": "ARTERIAL_WE",
+            "approach": "W_J1",
+            "junction": "J1",
+            "lane": "W_J1_1",
+            "lane_index": 1,
+            "lane_length_m": 392.8
+        },
+        {
+            "id": "E2_J1_J2_L0",
+            "group": "ARTERIAL_WE",
+            "approach": "J1_J2",
+            "junction": "J2",
+            "lane": "J1_J2_0",
+            "lane_index": 0,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J1_J2_L1",
+            "group": "ARTERIAL_WE",
+            "approach": "J1_J2",
+            "junction": "J2",
+            "lane": "J1_J2_1",
+            "lane_index": 1,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J2_J3_L0",
+            "group": "ARTERIAL_WE",
+            "approach": "J2_J3",
+            "junction": "J3",
+            "lane": "J2_J3_0",
+            "lane_index": 0,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J2_J3_L1",
+            "group": "ARTERIAL_WE",
+            "approach": "J2_J3",
+            "junction": "J3",
+            "lane": "J2_J3_1",
+            "lane_index": 1,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J3_J4_L0",
+            "group": "ARTERIAL_WE",
+            "approach": "J3_J4",
+            "junction": "J4",
+            "lane": "J3_J4_0",
+            "lane_index": 0,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J3_J4_L1",
+            "group": "ARTERIAL_WE",
+            "approach": "J3_J4",
+            "junction": "J4",
+            "lane": "J3_J4_1",
+            "lane_index": 1,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J4_J5_L0",
+            "group": "ARTERIAL_WE",
+            "approach": "J4_J5",
+            "junction": "J5",
+            "lane": "J4_J5_0",
+            "lane_index": 0,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J4_J5_L1",
+            "group": "ARTERIAL_WE",
+            "approach": "J4_J5",
+            "junction": "J5",
+            "lane": "J4_J5_1",
+            "lane_index": 1,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J5_J6_L0",
+            "group": "ARTERIAL_WE",
+            "approach": "J5_J6",
+            "junction": "J6",
+            "lane": "J5_J6_0",
+            "lane_index": 0,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J5_J6_L1",
+            "group": "ARTERIAL_WE",
+            "approach": "J5_J6",
+            "junction": "J6",
+            "lane": "J5_J6_1",
+            "lane_index": 1,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_E_J6_L0",
+            "group": "ARTERIAL_EW",
+            "approach": "E_J6",
+            "junction": "J6",
+            "lane": "E_J6_0",
+            "lane_index": 0,
+            "lane_length_m": 392.8
+        },
+        {
+            "id": "E2_E_J6_L1",
+            "group": "ARTERIAL_EW",
+            "approach": "E_J6",
+            "junction": "J6",
+            "lane": "E_J6_1",
+            "lane_index": 1,
+            "lane_length_m": 392.8
+        },
+        {
+            "id": "E2_J6_J5_L0",
+            "group": "ARTERIAL_EW",
+            "approach": "J6_J5",
+            "junction": "J5",
+            "lane": "J6_J5_0",
+            "lane_index": 0,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J6_J5_L1",
+            "group": "ARTERIAL_EW",
+            "approach": "J6_J5",
+            "junction": "J5",
+            "lane": "J6_J5_1",
+            "lane_index": 1,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J5_J4_L0",
+            "group": "ARTERIAL_EW",
+            "approach": "J5_J4",
+            "junction": "J4",
+            "lane": "J5_J4_0",
+            "lane_index": 0,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J5_J4_L1",
+            "group": "ARTERIAL_EW",
+            "approach": "J5_J4",
+            "junction": "J4",
+            "lane": "J5_J4_1",
+            "lane_index": 1,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J4_J3_L0",
+            "group": "ARTERIAL_EW",
+            "approach": "J4_J3",
+            "junction": "J3",
+            "lane": "J4_J3_0",
+            "lane_index": 0,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J4_J3_L1",
+            "group": "ARTERIAL_EW",
+            "approach": "J4_J3",
+            "junction": "J3",
+            "lane": "J4_J3_1",
+            "lane_index": 1,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J3_J2_L0",
+            "group": "ARTERIAL_EW",
+            "approach": "J3_J2",
+            "junction": "J2",
+            "lane": "J3_J2_0",
+            "lane_index": 0,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J3_J2_L1",
+            "group": "ARTERIAL_EW",
+            "approach": "J3_J2",
+            "junction": "J2",
+            "lane": "J3_J2_1",
+            "lane_index": 1,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J2_J1_L0",
+            "group": "ARTERIAL_EW",
+            "approach": "J2_J1",
+            "junction": "J1",
+            "lane": "J2_J1_0",
+            "lane_index": 0,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_J2_J1_L1",
+            "group": "ARTERIAL_EW",
+            "approach": "J2_J1",
+            "junction": "J1",
+            "lane": "J2_J1_1",
+            "lane_index": 1,
+            "lane_length_m": 385.6
+        },
+        {
+            "id": "E2_N1_J1_L0",
+            "group": "NORTH",
+            "approach": "N1_J1",
+            "junction": "J1",
+            "lane": "N1_J1_0",
+            "lane_index": 0,
+            "lane_length_m": 389.6
+        },
+        {
+            "id": "E2_N2_J2_L0",
+            "group": "NORTH",
+            "approach": "N2_J2",
+            "junction": "J2",
+            "lane": "N2_J2_0",
+            "lane_index": 0,
+            "lane_length_m": 389.6
+        },
+        {
+            "id": "E2_N3_J3_L0",
+            "group": "NORTH",
+            "approach": "N3_J3",
+            "junction": "J3",
+            "lane": "N3_J3_0",
+            "lane_index": 0,
+            "lane_length_m": 389.6
+        },
+        {
+            "id": "E2_N4_J4_L0",
+            "group": "NORTH",
+            "approach": "N4_J4",
+            "junction": "J4",
+            "lane": "N4_J4_0",
+            "lane_index": 0,
+            "lane_length_m": 389.6
+        },
+        {
+            "id": "E2_N5_J5_L0",
+            "group": "NORTH",
+            "approach": "N5_J5",
+            "junction": "J5",
+            "lane": "N5_J5_0",
+            "lane_index": 0,
+            "lane_length_m": 389.6
+        },
+        {
+            "id": "E2_N6_J6_L0",
+            "group": "NORTH",
+            "approach": "N6_J6",
+            "junction": "J6",
+            "lane": "N6_J6_0",
+            "lane_index": 0,
+            "lane_length_m": 389.6
+        },
+        {
+            "id": "E2_S1_J1_L0",
+            "group": "SOUTH",
+            "approach": "S1_J1",
+            "junction": "J1",
+            "lane": "S1_J1_0",
+            "lane_index": 0,
+            "lane_length_m": 389.6
+        },
+        {
+            "id": "E2_S2_J2_L0",
+            "group": "SOUTH",
+            "approach": "S2_J2",
+            "junction": "J2",
+            "lane": "S2_J2_0",
+            "lane_index": 0,
+            "lane_length_m": 389.6
+        },
+        {
+            "id": "E2_S3_J3_L0",
+            "group": "SOUTH",
+            "approach": "S3_J3",
+            "junction": "J3",
+            "lane": "S3_J3_0",
+            "lane_index": 0,
+            "lane_length_m": 389.6
+        },
+        {
+            "id": "E2_S4_J4_L0",
+            "group": "SOUTH",
+            "approach": "S4_J4",
+            "junction": "J4",
+            "lane": "S4_J4_0",
+            "lane_index": 0,
+            "lane_length_m": 389.6
+        },
+        {
+            "id": "E2_S5_J5_L0",
+            "group": "SOUTH",
+            "approach": "S5_J5",
+            "junction": "J5",
+            "lane": "S5_J5_0",
+            "lane_index": 0,
+            "lane_length_m": 389.6
+        },
+        {
+            "id": "E2_S6_J6_L0",
+            "group": "SOUTH",
+            "approach": "S6_J6",
+            "junction": "J6",
+            "lane": "S6_J6_0",
+            "lane_index": 0,
+            "lane_length_m": 389.6
+        }
+    ]
+}

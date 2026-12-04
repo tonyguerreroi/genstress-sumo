@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+
+    <input>
+
+        <net-file
+            value="N1.net.xml"/>
+
+        <route-files
+            value="demand_od0.rou.xml"/>
+
+        <additional-files
+            value="detectors_e2_c1.add.xml,calibration/fixedtime/offsets/programs/FT_EW40_NS10_ALT_A.add.xml"/>
+
+    </input>
+
+
+    <time>
+
+        <begin value="0"/>
+
+        <end value="2400"/>
+
+        <step-length value="0.5"/>
+
+    </time>
+
+
+    <random_number>
+
+        <seed value="17"/>
+
+    </random_number>
+
+
+    <output>
+
+        <tripinfo-output
+            value="output/tripinfo_c1_od0.xml"/>
+
+        <summary-output
+            value="output/summary_c1_od0.xml"/>
+
+        <summary-output.period
+            value="10"/>
+
+        <statistic-output
+            value="output/statistics_c1_od0.xml"/>
+
+    </output>
+
+
+    <report>
+
+        <duration-log.statistics
+            value="true"/>
+
+        <no-step-log
+            value="true"/>
+
+    </report>
+
+</configuration>

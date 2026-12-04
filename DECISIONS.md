@@ -147,3 +147,123 @@ movement counts.
 
 Status:
 Frozen as the engineering nominal demand for N1.
+
+
+D16 - Fixed-Time green split calibration
+
+Experiment:
+N1 + OD0, synchronized offsets, cycle = 58 s.
+
+Calibration seeds:
+17, 29, 43, 71, 97.
+
+Candidates:
+EW/NS = 20/30, 25/25, 30/20, 35/15, 40/10.
+
+Selection rule:
+1. Valid in all calibration seeds.
+2. Minimum mean TimeLoss.
+3. Minimum mean P95 TimeLoss.
+4. Minimum mean P95 WaitingTime.
+
+Result:
+FT_EW40_NS10 selected.
+
+Mean TimeLoss = 24.694711 s.
+Mean P95 TimeLoss = 51.0234 s.
+Mean P95 WaitingTime = 43.005 s.
+
+The selected solution lies at the frozen minimum
+NS green constraint (10 s). Configurations below
+10 s NS green are outside the experimental design.
+
+Status:
+Green split frozen.
+Offsets pending calibration.
+
+D17 - Fixed-Time offset calibration
+
+Selected green split:
+EW = 40 s
+NS = 10 s
+Cycle = 58 s
+
+Calibration seeds:
+17, 29, 43, 71, 97
+
+Offset candidates:
+
+SYNC0  = [0, 0, 0, 0, 0, 0]
+SYNC29 = [29, 29, 29, 29, 29, 29]
+ALT_A  = [0, 29, 0, 29, 0, 29]
+ALT_B  = [29, 0, 29, 0, 29, 0]
+
+Selection rule:
+1. Valid in all calibration seeds.
+2. Minimum mean TimeLoss.
+3. Minimum mean P95 TimeLoss.
+4. Minimum mean P95 WaitingTime.
+
+Selected strategy:
+ALT_A
+
+Calibration result:
+mean TimeLoss = 23.535725 s
+mean P95 TimeLoss = 52.7212 s
+mean P95 WaitingTime = 43.010 s
+
+ALT_A and ALT_B showed nearly equivalent performance,
+consistent with the spatial symmetry of N1.
+
+Status:
+Selected from calibration.
+Independent validation pending.
+
+D18 - C1 Fixed-Time baseline frozen
+
+Controller ID:
+C1_FIXEDTIME_v1.0
+
+Network:
+N1 CORRIDOR-6
+
+Nominal demand:
+OD0 v1
+
+Cycle:
+58 s
+
+Phase timings:
+EW green   = 40 s
+EW yellow  = 3 s
+all-red    = 1 s
+NS green   = 10 s
+NS yellow  = 3 s
+all-red    = 1 s
+
+Offsets:
+J1 = 0 s
+J2 = 29 s
+J3 = 0 s
+J4 = 29 s
+J5 = 0 s
+J6 = 29 s
+
+Selection process:
+- 25 green-split calibration runs
+- 20 offset calibration runs
+- 40 independent holdout validation runs
+- E2 queue audit
+
+Holdout result:
+ALT_A remained the highest-ranked configuration according
+to the pre-specified primary metric.
+
+E2 audit:
+Maximum observed queue <= 3 vehicles.
+Maximum observed jam length ~15.34 m.
+No detector saturation was observed.
+No evidence of cross-street starvation under OD0.
+
+Status:
+FROZEN as C1 Fixed-Time baseline for Paper 1.
