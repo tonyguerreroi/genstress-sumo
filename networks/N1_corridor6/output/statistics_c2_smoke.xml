@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T13:19:43.560473-06:00 by Eclipse SUMO sumo 1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\usuario\Documents\research\genstress-sumo\networks\N1_corridor6\N1.net.xml"/>
+        <route-files value="C:\Users\usuario\Documents\research\genstress-sumo\networks\N1_corridor6\demand_od0.rou.xml"/>
+        <additional-files value="C:\Users\usuario\Documents\research\genstress-sumo\networks\N1_corridor6\detectors_e2_c2.add.xml,C:\Users\usuario\Documents\research\genstress-sumo\networks\N1_corridor6\controllers\C2_MAXPRESSURE_v1.add.xml"/>
+    </input>
+
+    <output>
+        <summary-output value="C:\Users\usuario\Documents\research\genstress-sumo\networks\N1_corridor6\output\summary_c2_smoke.xml"/>
+        <tripinfo-output value="C:\Users\usuario\Documents\research\genstress-sumo\networks\N1_corridor6\output\tripinfo_c2_smoke.xml"/>
+        <statistic-output value="C:\Users\usuario\Documents\research\genstress-sumo\networks\N1_corridor6\output\statistics_c2_smoke.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="300.0"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="64118"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="17"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
+    <performance clockBegin="801260.95" clockEnd="801261.96" clockDuration="1.01" traciDuration="0.87" realTimeFactor="297.32" vehicleUpdatesPerSecond="38670.96" personUpdatesPerSecond="0.00" begin="0.00" end="300.00" duration="300.00"/>
+    <vehicles loaded="267" inserted="180" running="88" waiting="0"/>
+    <teleports total="0" jam="0" yield="0" wrongLane="0"/>
+    <safety collisions="0" emergencyStops="0" emergencyBraking="0"/>
+    <persons loaded="0" running="0" jammed="0"/>
+    <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="92" routeLength="946.08" speed="9.97" duration="95.21" waitingTime="7.06" timeLoss="13.96" departDelay="0.00" departDelayWaiting="-1.00" totalTravelTime="8759.50" totalDepartDelay="0.00"/>
+    <pedestrianStatistics number="0" routeLength="0.00" duration="0.00" timeLoss="0.00"/>
+    <rideStatistics number="0"/>
+    <transportStatistics number="0"/>
+</statistics>

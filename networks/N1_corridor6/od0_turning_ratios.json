@@ -1,0 +1,343 @@
+{
+    "scenario": "OD0_v1",
+    "network": "N1_corridor6",
+    "description": "Exact turning ratios derived from deterministic OD0 routes.",
+    "approaches": {
+        "E_J6": {
+            "junction": "J6",
+            "total_movements": 120,
+            "counts": {
+                "J6_J5": 114,
+                "J6_N6": 3,
+                "J6_S6": 3
+            },
+            "ratios": {
+                "J6_J5": 0.95,
+                "J6_N6": 0.025,
+                "J6_S6": 0.025
+            }
+        },
+        "J1_J2": {
+            "junction": "J2",
+            "total_movements": 126,
+            "counts": {
+                "J2_J3": 120,
+                "J2_N2": 3,
+                "J2_S2": 3
+            },
+            "ratios": {
+                "J2_J3": 0.9523809523809523,
+                "J2_N2": 0.023809523809523808,
+                "J2_S2": 0.023809523809523808
+            }
+        },
+        "J2_J1": {
+            "junction": "J1",
+            "total_movements": 150,
+            "counts": {
+                "J1_N1": 3,
+                "J1_S1": 3,
+                "J1_W": 144
+            },
+            "ratios": {
+                "J1_N1": 0.02,
+                "J1_S1": 0.02,
+                "J1_W": 0.96
+            }
+        },
+        "J2_J3": {
+            "junction": "J3",
+            "total_movements": 132,
+            "counts": {
+                "J3_J4": 126,
+                "J3_N3": 3,
+                "J3_S3": 3
+            },
+            "ratios": {
+                "J3_J4": 0.9545454545454546,
+                "J3_N3": 0.022727272727272728,
+                "J3_S3": 0.022727272727272728
+            }
+        },
+        "J3_J2": {
+            "junction": "J2",
+            "total_movements": 144,
+            "counts": {
+                "J2_J1": 138,
+                "J2_N2": 3,
+                "J2_S2": 3
+            },
+            "ratios": {
+                "J2_J1": 0.9583333333333334,
+                "J2_N2": 0.020833333333333332,
+                "J2_S2": 0.020833333333333332
+            }
+        },
+        "J3_J4": {
+            "junction": "J4",
+            "total_movements": 138,
+            "counts": {
+                "J4_J5": 132,
+                "J4_N4": 3,
+                "J4_S4": 3
+            },
+            "ratios": {
+                "J4_J5": 0.9565217391304348,
+                "J4_N4": 0.021739130434782608,
+                "J4_S4": 0.021739130434782608
+            }
+        },
+        "J4_J3": {
+            "junction": "J3",
+            "total_movements": 138,
+            "counts": {
+                "J3_J2": 132,
+                "J3_N3": 3,
+                "J3_S3": 3
+            },
+            "ratios": {
+                "J3_J2": 0.9565217391304348,
+                "J3_N3": 0.021739130434782608,
+                "J3_S3": 0.021739130434782608
+            }
+        },
+        "J4_J5": {
+            "junction": "J5",
+            "total_movements": 144,
+            "counts": {
+                "J5_J6": 138,
+                "J5_N5": 3,
+                "J5_S5": 3
+            },
+            "ratios": {
+                "J5_J6": 0.9583333333333334,
+                "J5_N5": 0.020833333333333332,
+                "J5_S5": 0.020833333333333332
+            }
+        },
+        "J5_J4": {
+            "junction": "J4",
+            "total_movements": 132,
+            "counts": {
+                "J4_J3": 126,
+                "J4_N4": 3,
+                "J4_S4": 3
+            },
+            "ratios": {
+                "J4_J3": 0.9545454545454546,
+                "J4_N4": 0.022727272727272728,
+                "J4_S4": 0.022727272727272728
+            }
+        },
+        "J5_J6": {
+            "junction": "J6",
+            "total_movements": 150,
+            "counts": {
+                "J6_E": 144,
+                "J6_N6": 3,
+                "J6_S6": 3
+            },
+            "ratios": {
+                "J6_E": 0.96,
+                "J6_N6": 0.02,
+                "J6_S6": 0.02
+            }
+        },
+        "J6_J5": {
+            "junction": "J5",
+            "total_movements": 126,
+            "counts": {
+                "J5_J4": 120,
+                "J5_N5": 3,
+                "J5_S5": 3
+            },
+            "ratios": {
+                "J5_J4": 0.9523809523809523,
+                "J5_N5": 0.023809523809523808,
+                "J5_S5": 0.023809523809523808
+            }
+        },
+        "N1_J1": {
+            "junction": "J1",
+            "total_movements": 40,
+            "counts": {
+                "J1_J2": 6,
+                "J1_S1": 28,
+                "J1_W": 6
+            },
+            "ratios": {
+                "J1_J2": 0.15,
+                "J1_S1": 0.7,
+                "J1_W": 0.15
+            }
+        },
+        "N2_J2": {
+            "junction": "J2",
+            "total_movements": 40,
+            "counts": {
+                "J2_J1": 6,
+                "J2_J3": 6,
+                "J2_S2": 28
+            },
+            "ratios": {
+                "J2_J1": 0.15,
+                "J2_J3": 0.15,
+                "J2_S2": 0.7
+            }
+        },
+        "N3_J3": {
+            "junction": "J3",
+            "total_movements": 40,
+            "counts": {
+                "J3_J2": 6,
+                "J3_J4": 6,
+                "J3_S3": 28
+            },
+            "ratios": {
+                "J3_J2": 0.15,
+                "J3_J4": 0.15,
+                "J3_S3": 0.7
+            }
+        },
+        "N4_J4": {
+            "junction": "J4",
+            "total_movements": 40,
+            "counts": {
+                "J4_J3": 6,
+                "J4_J5": 6,
+                "J4_S4": 28
+            },
+            "ratios": {
+                "J4_J3": 0.15,
+                "J4_J5": 0.15,
+                "J4_S4": 0.7
+            }
+        },
+        "N5_J5": {
+            "junction": "J5",
+            "total_movements": 40,
+            "counts": {
+                "J5_J4": 6,
+                "J5_J6": 6,
+                "J5_S5": 28
+            },
+            "ratios": {
+                "J5_J4": 0.15,
+                "J5_J6": 0.15,
+                "J5_S5": 0.7
+            }
+        },
+        "N6_J6": {
+            "junction": "J6",
+            "total_movements": 40,
+            "counts": {
+                "J6_E": 6,
+                "J6_J5": 6,
+                "J6_S6": 28
+            },
+            "ratios": {
+                "J6_E": 0.15,
+                "J6_J5": 0.15,
+                "J6_S6": 0.7
+            }
+        },
+        "S1_J1": {
+            "junction": "J1",
+            "total_movements": 40,
+            "counts": {
+                "J1_J2": 6,
+                "J1_N1": 28,
+                "J1_W": 6
+            },
+            "ratios": {
+                "J1_J2": 0.15,
+                "J1_N1": 0.7,
+                "J1_W": 0.15
+            }
+        },
+        "S2_J2": {
+            "junction": "J2",
+            "total_movements": 40,
+            "counts": {
+                "J2_J1": 6,
+                "J2_J3": 6,
+                "J2_N2": 28
+            },
+            "ratios": {
+                "J2_J1": 0.15,
+                "J2_J3": 0.15,
+                "J2_N2": 0.7
+            }
+        },
+        "S3_J3": {
+            "junction": "J3",
+            "total_movements": 40,
+            "counts": {
+                "J3_J2": 6,
+                "J3_J4": 6,
+                "J3_N3": 28
+            },
+            "ratios": {
+                "J3_J2": 0.15,
+                "J3_J4": 0.15,
+                "J3_N3": 0.7
+            }
+        },
+        "S4_J4": {
+            "junction": "J4",
+            "total_movements": 40,
+            "counts": {
+                "J4_J3": 6,
+                "J4_J5": 6,
+                "J4_N4": 28
+            },
+            "ratios": {
+                "J4_J3": 0.15,
+                "J4_J5": 0.15,
+                "J4_N4": 0.7
+            }
+        },
+        "S5_J5": {
+            "junction": "J5",
+            "total_movements": 40,
+            "counts": {
+                "J5_J4": 6,
+                "J5_J6": 6,
+                "J5_N5": 28
+            },
+            "ratios": {
+                "J5_J4": 0.15,
+                "J5_J6": 0.15,
+                "J5_N5": 0.7
+            }
+        },
+        "S6_J6": {
+            "junction": "J6",
+            "total_movements": 40,
+            "counts": {
+                "J6_E": 6,
+                "J6_J5": 6,
+                "J6_N6": 28
+            },
+            "ratios": {
+                "J6_E": 0.15,
+                "J6_J5": 0.15,
+                "J6_N6": 0.7
+            }
+        },
+        "W_J1": {
+            "junction": "J1",
+            "total_movements": 120,
+            "counts": {
+                "J1_J2": 114,
+                "J1_N1": 3,
+                "J1_S1": 3
+            },
+            "ratios": {
+                "J1_J2": 0.95,
+                "J1_N1": 0.025,
+                "J1_S1": 0.025
+            }
+        }
+    }
+}

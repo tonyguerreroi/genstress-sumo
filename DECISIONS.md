@@ -267,3 +267,112 @@ No evidence of cross-street starvation under OD0.
 
 Status:
 FROZEN as C1 Fixed-Time baseline for Paper 1.
+
+
+D19 - C2 MaxPressure v1 diagnostic
+
+Context:
+C2 MaxPressure v1 was compared against the frozen
+C1 Fixed-Time baseline using 10 paired holdout seeds.
+
+Operational validity:
+C2 valid runs = 10/10.
+No network instability or queue collapse was observed.
+
+Paired performance:
+
+Mean TimeLoss:
+C1 = 23.601 s
+C2 = 30.140 s
+Change = +27.74%
+95% paired bootstrap CI = [5.708, 7.345] s
+C1 wins = 10/10
+
+P95 TimeLoss:
+C1 = 53.001 s
+C2 = 78.746 s
+Change = +48.58%
+95% paired bootstrap CI = [23.220, 27.998] s
+C1 wins = 10/10
+
+Mean WaitingTime:
+C1 = 14.391 s
+C2 = 14.608 s
+Change = +1.56%
+95% paired bootstrap CI = [-0.284, 0.706] s
+No clear performance difference.
+
+P95 WaitingTime:
+C1 = 42.465 s
+C2 = 44.965 s
+Change = +5.95%
+95% paired bootstrap CI = [0.407, 4.605] s
+
+
+C2 switching diagnostics:
+
+Mean switches per run = 617.8
+Observed range = 611-622 switches
+
+C2 switches per TLS-hour = 154.45
+C1 switches per TLS-hour = 124.14
+
+C2 transition-time fraction = 17.16%
+C1 transition-time fraction = 13.79%
+
+Mean C2 green duration = 18.56 s
+Mean EW green duration = 19.06 s
+Mean NS green duration = 18.07 s
+
+
+Pressure-switch diagnostics:
+
+Median pressure margin = 3.0
+
+Fraction of pressure-triggered switches with:
+margin <= 0.5 = 0.7%
+margin <= 1.0 = 14.7%
+
+
+Interpretation:
+
+C2 v1 is operationally stable, but performs substantially
+worse than the calibrated C1 baseline in TimeLoss.
+
+The degradation is not explained by excessive stopped
+waiting or by network saturation.
+
+C2 performs approximately 24% more phase switching per
+TLS-hour than C1 and spends approximately 3.37 additional
+percentage points of signal time in yellow/all-red
+transitions.
+
+However, the pressure-margin analysis does not support the
+hypothesis that most switches are caused by extremely small
+pressure differences:
+only 0.7% occur with margin <= 0.5 and 14.7% with
+margin <= 1.0.
+
+Therefore, simple pressure chattering is unlikely to be the
+dominant explanation.
+
+The current evidence instead supports two stronger
+hypotheses:
+
+1. C2 introduces higher transition overhead than C1.
+2. Local decentralized phase selection removes the
+   coordinated arterial progression provided by C1.
+
+The combination of similar Mean WaitingTime but much larger
+Mean and P95 TimeLoss is consistent with degraded corridor
+progression, repeated deceleration, and less favorable
+signal arrival patterns.
+
+C2 v1 will be preserved as the vanilla/reference
+MaxPressure implementation.
+
+Any improved MaxPressure controller must be implemented as
+a new version and must not overwrite C2 v1.
+
+Status:
+FASE 6G CLOSED.
