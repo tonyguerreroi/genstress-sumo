@@ -376,3 +376,596 @@ a new version and must not overwrite C2 v1.
 
 Status:
 FASE 6G CLOSED.
+
+
+D20 - C2 MaxPressure persistence calibration
+
+Objective:
+Test whether the performance degradation observed in C2
+could be mitigated by reducing phase switching through a
+larger minimum green time.
+
+Development seeds:
+17, 29, 43, 71, 97.
+
+Candidates:
+MP10: min green = 10 s
+MP15: min green = 15 s
+MP20: min green = 20 s
+MP25: min green = 25 s
+MP30: min green = 30 s
+
+All candidates completed 5/5 valid runs.
+
+Results:
+
+MP10:
+Mean TimeLoss = 30.681 s
+Mean P95 TimeLoss = 80.492 s
+Mean switches = 619.6
+Transition time = 17.21%
+
+MP15:
+Mean TimeLoss = 32.827 s
+Mean P95 TimeLoss = 90.119 s
+Mean switches = 474.4
+Transition time = 13.18%
+
+MP20:
+Mean TimeLoss = 41.064 s
+Mean P95 TimeLoss = 115.174 s
+Mean switches = 396.2
+Transition time = 11.01%
+
+MP25:
+Mean TimeLoss = 43.485 s
+Mean P95 TimeLoss = 119.543 s
+Mean switches = 354.8
+Transition time = 9.86%
+
+MP30:
+Mean TimeLoss = 49.178 s
+Mean P95 TimeLoss = 135.086 s
+Mean switches = 325.0
+Transition time = 9.03%
+
+Decision:
+MP10 is retained.
+
+Interpretation:
+Increasing minimum green substantially reduces switching and
+transition overhead, but consistently worsens TimeLoss,
+WaitingTime, and tail performance.
+
+Therefore, excessive transition overhead is not the dominant
+cause of the C2-v1 performance gap relative to C1.
+
+The evidence supports retaining min_green = 10 s and
+investigating loss of arterial coordination as the next
+mechanism.
+
+Status:
+FASE 6H-1 CLOSED.
+
+
+D21 - Coordination-Aware MaxPressure calibration
+
+Objective:
+Test whether a soft temporal coordination prior can recover
+the corridor-progression performance lost by vanilla
+MaxPressure.
+
+Development seeds:
+17, 29, 43, 71, 97.
+
+Candidates:
+CMP0: lambda = 0
+CMP1: lambda = 1
+CMP2: lambda = 2
+CMP3: lambda = 3
+CMP4: lambda = 4
+
+All candidates completed 5/5 valid runs.
+
+Critical ablation:
+CMP0 reproduced MP10/C2-v1 exactly for all development
+seeds.
+
+Results:
+
+CMP0:
+Mean TimeLoss = 30.681 s
+Mean P95 TimeLoss = 80.492 s
+Coordination override rate = 0%
+
+CMP1:
+Mean TimeLoss = 28.614 s
+Mean P95 TimeLoss = 75.607 s
+Coordination override rate = 13.58%
+
+CMP2:
+Mean TimeLoss = 27.711 s
+Mean P95 TimeLoss = 66.322 s
+Coordination override rate = 22.43%
+
+CMP3:
+Mean TimeLoss = 24.712 s
+Mean P95 TimeLoss = 53.354 s
+Coordination override rate = 31.96%
+
+CMP4:
+Mean TimeLoss = 23.308 s
+Mean P95 TimeLoss = 53.056 s
+Coordination override rate = 35.58%
+
+Selected candidate:
+CMP4
+lambda = 4
+
+Interpretation:
+
+Increasing the coordination prior progressively recovered
+the TimeLoss performance lost by vanilla MaxPressure.
+
+The result strongly supports the hypothesis that loss of
+corridor progression was a major contributor to C2-v1
+performance degradation.
+
+The improvement cannot be attributed only to reduced
+switching, since the previous minimum-green experiment
+showed that reducing switching alone worsened performance.
+
+CMP4 performs fewer switches than vanilla MaxPressure, but
+the timing of those switches is structured by the
+coordination prior.
+
+Important limitation:
+CMP4 operates in a strongly coordination-dominated regime.
+
+When coordination and raw pressure disagree:
+coordination wins approximately 99.43% of conflicts,
+while raw pressure wins approximately 0.57%.
+
+Therefore CMP4 remains technically adaptive, but its
+behavior is very close to the coordination reference during
+conflicting decisions.
+
+Zero-pressure coordination switches remain common,
+suggesting that part of the coordination benefit may come
+from anticipatory signal changes before queues form.
+
+Status:
+FASE 6H-2 CLOSED.
+
+CMP4 is retained as the performance-selected CA-MP
+development candidate.
+
+Independent validation is required before freezing the
+controller.
+
+
+
+D22 - Development comparison C1 vs C2 vs CMP4
+
+Controllers:
+
+C1:
+Calibrated Fixed-Time
+EW/NS = 40/10 s
+Offsets = [0,29,0,29,0,29]
+
+C2:
+Vanilla MaxPressure
+min_green = 10 s
+max_green = 60 s
+decision interval = 5 s
+
+CMP4:
+Coordination-Aware MaxPressure
+lambda = 4
+same MaxPressure timing parameters as C2.
+
+Development seeds:
+17, 29, 43, 71, 97.
+
+--------------------------------------------------
+C1 vs C2
+--------------------------------------------------
+
+Mean TimeLoss:
+C1 = 23.536 s
+C2 = 30.681 s
+C2-C1 = +7.146 s
+Change = +30.37%
+C1 wins = 5/5.
+
+P95 TimeLoss:
+C1 = 52.721 s
+C2 = 80.492 s
+Change = +52.67%
+C1 wins = 5/5.
+
+Conclusion:
+Vanilla MaxPressure performs substantially worse than the
+calibrated coordinated Fixed-Time baseline.
+
+--------------------------------------------------
+C2 vs CMP4
+--------------------------------------------------
+
+Mean TimeLoss:
+C2 = 30.681 s
+CMP4 = 23.308 s
+Change = -23.98%
+CMP4 wins = 5/5.
+
+P95 TimeLoss:
+Change = -33.95%
+CMP4 wins = 5/5.
+
+Mean WaitingTime:
+Change = -6.34%
+CMP4 wins = 5/5.
+
+P95 WaitingTime:
+Change = -10.52%
+CMP4 wins = 5/5.
+
+Conclusion:
+The coordination-aware term recovers essentially the full
+performance gap observed between vanilla MaxPressure and C1.
+
+--------------------------------------------------
+C1 vs CMP4
+--------------------------------------------------
+
+Mean TimeLoss:
+C1 = 23.536 s
+CMP4 = 23.308 s
+Change = -0.96%
+CMP4 wins = 3/5.
+95% bootstrap CI includes zero.
+
+P95 TimeLoss:
+C1 = 52.721 s
+CMP4 = 53.056 s
+Change = +0.64%.
+No clear difference.
+
+Mean WaitingTime:
+C1 = 14.444 s
+CMP4 = 14.017 s
+Change = -2.94%
+CMP4 wins = 5/5.
+
+P95 WaitingTime:
+C1 = 43.010 s
+CMP4 = 41.700 s
+Change = -3.02%.
+
+Interpretation:
+
+CMP4 reaches approximately the same TimeLoss performance
+as the calibrated C1 baseline while showing lower waiting
+metrics on the development seeds.
+
+Together with the failed persistence experiment, these
+results support loss of arterial progression rather than
+transition overhead alone as the principal mechanism
+behind the vanilla MaxPressure performance degradation.
+
+Important limitation:
+CMP4 is strongly coordination-dominated when raw pressure
+and the coordination prior disagree.
+
+These results are DEVELOPMENT evidence only.
+
+No final superiority claim will be made until evaluation
+on completely unseen seeds.
+
+Status:
+FASE 6H CLOSED.
+
+CMP4 is promoted as the candidate controller for
+independent validation and is provisionally designated:
+
+C3_COORD_MAXPRESSURE_v1.0
+
+
+D23 - Phase 6I independent validation protocol
+
+Purpose:
+Perform an independent evaluation of the three frozen
+traffic-signal controllers before beginning GenStress
+experiments.
+
+Controllers:
+
+C1_FIXEDTIME
+EW green = 40 s
+NS green = 10 s
+Cycle = 58 s
+Offsets = [0,29,0,29,0,29]
+
+C2_MAXPRESSURE
+min_green = 10 s
+max_green = 60 s
+decision_interval = 5 s
+hysteresis = 0
+
+C3_COORD_MAXPRESSURE_v1.0
+Base controller = C2_MAXPRESSURE
+coordination_weight lambda = 4
+coordination cycle reference = 58 s
+reference offsets = [0,29,0,29,0,29]
+
+No controller parameter may be modified after beginning
+Phase 6I.
+
+Independent validation seeds:
+
+67, 73, 79, 83, 89,
+101, 103, 107, 109, 113,
+127, 131, 137, 139, 149,
+151, 157, 163, 167, 173
+
+Seed-selection rule:
+First 20 prime numbers greater than 61 that were not used
+in any previous calibration, development, or holdout set.
+
+Total experimental runs:
+3 controllers x 20 seeds = 60 runs.
+
+Primary endpoint:
+Mean TimeLoss.
+
+Secondary endpoints:
+P95 TimeLoss
+Mean WaitingTime
+P95 WaitingTime
+Mean queue
+P95 queue
+Maximum queue
+Completion rate
+Teleports
+Collisions
+
+Primary comparisons:
+C1 vs C2
+C2 vs C3
+C1 vs C3
+
+All comparisons are paired by random seed.
+
+No parameter tuning will be performed using Phase 6I
+results.
+
+Status:
+PROTOCOL FROZEN BEFORE EXECUTION.
+
+
+
+D24 - Phase 6I independent validation
+
+Purpose:
+Evaluate the frozen C1, C2, and C3 controllers on a fully
+independent set of random seeds not used during controller
+development, calibration, or previous holdout analysis.
+
+Independent seeds:
+67, 73, 79, 83, 89,
+101, 103, 107, 109, 113,
+127, 131, 137, 139, 149,
+151, 157, 163, 167, 173.
+
+Total runs:
+60.
+
+Operational validation:
+C1 = 20/20 valid.
+C2 = 20/20 valid.
+C3 = 20/20 valid.
+
+Total valid runs = 60/60.
+
+Teleports = 0.
+Collisions = 0.
+
+Primary endpoint:
+Mean TimeLoss.
+
+--------------------------------------------------
+C1 vs C2
+--------------------------------------------------
+
+C1 mean = 23.4554 s.
+C2 mean = 30.4672 s.
+
+Delta C2-C1 = +7.0118 s.
+Percent change = +29.95%.
+
+95% paired bootstrap CI:
+[6.3829, 7.6389] s.
+
+C1 wins = 20/20.
+C2 wins = 0/20.
+
+Cohen dz = 4.7335.
+
+Conclusion:
+Vanilla MaxPressure consistently underperforms the
+calibrated coordinated Fixed-Time baseline under OD0.
+
+--------------------------------------------------
+C2 vs C3
+--------------------------------------------------
+
+C2 mean = 30.4672 s.
+C3 mean = 23.5106 s.
+
+Delta C3-C2 = -6.9565 s.
+Percent change = -22.70%.
+
+95% paired bootstrap CI:
+[-7.5413, -6.3770] s.
+
+C3 wins = 20/20.
+C2 wins = 0/20.
+
+Cohen dz = -5.0830.
+
+Conclusion:
+The coordination-aware controller consistently and
+substantially improves upon vanilla MaxPressure on all
+20 independent seeds.
+
+The improvement observed during development therefore
+generalizes to unseen stochastic realizations.
+
+--------------------------------------------------
+C1 vs C3
+--------------------------------------------------
+
+C1 mean = 23.4554 s.
+C3 mean = 23.5106 s.
+
+Delta C3-C1 = +0.0553 s.
+Percent change = +0.24%.
+
+95% paired bootstrap CI:
+[-0.1176, 0.2314] s.
+
+C3 wins = 10/20.
+C1 wins = 10/20.
+
+Cohen dz = 0.1346.
+
+Interpretation:
+No clear difference in Mean TimeLoss was observed between
+C1 and C3 on the independent validation set.
+
+C3 therefore matches the Mean TimeLoss performance of the
+calibrated Fixed-Time baseline within the observed
+independent variability.
+
+This result must not be described as formal statistical
+equivalence unless an equivalence margin and equivalence
+test are defined separately.
+
+Scientific interpretation:
+The independent results support the hypothesis that the
+major performance degradation of vanilla MaxPressure on
+the corridor is primarily associated with loss of arterial
+coordination/progression rather than transition overhead
+alone.
+
+Introducing the temporal coordination prior recovers
+essentially the full TimeLoss performance gap while
+preserving an adaptive pressure-based controller structure.
+
+Important limitation:
+The selected C3 configuration operates in a strongly
+coordination-dominated regime when coordination and raw
+pressure disagree.
+
+Decision:
+CMP4 is promoted and frozen as:
+
+C3_COORD_MAXPRESSURE_v1.0
+
+with coordination_weight lambda = 4.
+
+No further tuning of C1, C2, or C3 will be performed using
+Phase 6I results.
+
+Status:
+PHASE 6I PRIMARY-ENDPOINT VALIDATION PASSED.
+
+
+D25 - Phase 6I final controller freeze
+
+Phase 6I independent validation has been completed.
+
+Independent validation set:
+20 unseen random seeds.
+
+Controllers:
+C1 = C1_FIXEDTIME_v1
+C2 = C2_MAXPRESSURE_v1
+C3 = C3_COORD_MAXPRESSURE_v1.0
+
+C3 parameters:
+coordination_weight = 4
+min_green = 10 s
+max_green = 60 s
+decision_interval = 5 s
+hysteresis = 0
+
+Operational validation:
+60/60 valid runs.
+20/20 valid runs per controller.
+Teleports = 0.
+Collisions = 0.
+
+Primary endpoint:
+Mean TimeLoss.
+
+Independent results:
+
+C1 vs C2:
+C1 = 23.4554 s
+C2 = 30.4672 s
+Delta C2-C1 = +7.0118 s
+Change = +29.95%
+C1 wins = 20/20
+95% paired bootstrap CI = [6.3829, 7.6389] s
+
+C2 vs C3:
+C2 = 30.4672 s
+C3 = 23.5106 s
+Delta C3-C2 = -6.9565 s
+Change = -22.70%
+C3 wins = 20/20
+95% paired bootstrap CI = [-7.5413, -6.3770] s
+
+C1 vs C3:
+C1 = 23.4554 s
+C3 = 23.5106 s
+Delta C3-C1 = +0.0553 s
+Change = +0.24%
+C1 wins = 10/20
+C3 wins = 10/20
+95% paired bootstrap CI = [-0.1176, 0.2314] s
+
+Interpretation:
+Vanilla MaxPressure consistently underperforms the
+coordinated Fixed-Time baseline under OD0.
+
+Coordination-Aware MaxPressure recovers essentially the
+entire Mean TimeLoss performance gap observed for vanilla
+MaxPressure.
+
+C3 matches the Mean TimeLoss performance of C1 within the
+observed independent variability.
+
+Important limitation:
+C3 operates in a strongly coordination-dominated regime
+when raw pressure and the coordination prior disagree.
+
+Decision:
+C1, C2, and C3 are frozen.
+
+No further tuning of these controller versions will be
+performed using Phase 6I data.
+
+Any future controller modification must use a new
+controller version.
+
+C3 is formally promoted from:
+C3_COORD_MAXPRESSURE_v1.0
+
+to:
+C3_COORD_MAXPRESSURE_v1.0
+
+Phase 6I status:
+CLOSED AND FROZEN.

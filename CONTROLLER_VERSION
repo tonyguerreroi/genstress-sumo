@@ -1,0 +1,13 @@
+GenStress-SUMO Paper 1
+
+C1 = C1_FIXEDTIME_v1
+C2 = C2_MAXPRESSURE_v1
+C3 = C3_COORD_MAXPRESSURE_v1.0
+
+C3 coordination_weight = 4
+
+Phase 6I independent validation:
+60/60 valid runs
+
+Status:
+FROZEN

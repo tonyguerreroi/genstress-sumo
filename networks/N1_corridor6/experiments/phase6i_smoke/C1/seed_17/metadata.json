@@ -1,0 +1,20 @@
+{
+    "controller": "C1_FIXEDTIME_v1",
+    "controller_family": "fixed_time",
+    "seed": 17,
+    "simulation_end_s": 2400.0,
+    "step_length_s": 0.5,
+    "network": "N1_corridor6",
+    "demand": "OD0_v1",
+    "cycle_s": 58.0,
+    "ew_green_s": 40.0,
+    "ns_green_s": 10.0,
+    "offsets_s": {
+        "J1": 0,
+        "J2": 29,
+        "J3": 0,
+        "J4": 29,
+        "J5": 0,
+        "J6": 29
+    }
+}

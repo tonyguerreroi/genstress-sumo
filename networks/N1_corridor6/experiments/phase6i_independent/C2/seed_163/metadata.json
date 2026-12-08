@@ -1,0 +1,11 @@
+{
+    "controller": "C2_MAXPRESSURE_v1",
+    "seed": 163,
+    "simulation_end_s": 2400.0,
+    "step_length_s": 0.5,
+    "decision_interval_s": 5.0,
+    "min_green_s": 10.0,
+    "max_green_s": 60.0,
+    "demand": "OD0_v1",
+    "network": "N1_corridor6"
+}

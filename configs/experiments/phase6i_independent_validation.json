@@ -1,0 +1,88 @@
+{
+    "experiment": "PHASE6I_INDEPENDENT_VALIDATION",
+    "status": "FROZEN_BEFORE_EXECUTION",
+
+    "network": "N1_corridor6",
+    "demand": "OD0_v1",
+
+    "controllers": {
+        "C1": {
+            "id": "C1_FIXEDTIME_v1",
+            "type": "fixed_time",
+            "ew_green_s": 40,
+            "ns_green_s": 10,
+            "cycle_s": 58,
+            "offsets_s": [
+                0,
+                29,
+                0,
+                29,
+                0,
+                29
+            ]
+        },
+
+        "C2": {
+            "id": "C2_MAXPRESSURE_v1",
+            "type": "max_pressure",
+            "min_green_s": 10,
+            "max_green_s": 60,
+            "decision_interval_s": 5,
+            "hysteresis": 0
+        },
+
+        "C3": {
+            "id": "C3_COORD_MAXPRESSURE_candidate",
+            "type": "coordination_aware_max_pressure",
+            "coordination_weight": 4,
+            "min_green_s": 10,
+            "max_green_s": 60,
+            "decision_interval_s": 5,
+            "hysteresis": 0
+        }
+    },
+
+    "seeds": [
+        67,
+        73,
+        79,
+        83,
+        89,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167,
+        173
+    ],
+
+    "primary_metric": "mean_time_loss",
+
+    "secondary_metrics": [
+        "p95_time_loss",
+        "mean_waiting",
+        "p95_waiting",
+        "mean_queue",
+        "p95_queue",
+        "max_queue"
+    ],
+
+    "comparisons": [
+        "C1_vs_C2",
+        "C2_vs_C3",
+        "C1_vs_C3"
+    ],
+
+    "pairing": "random_seed",
+
+    "retuning_after_execution": false
+}

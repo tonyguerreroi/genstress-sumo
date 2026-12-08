@@ -1,0 +1,41 @@
+experiment:
+  id: C2_PERSISTENCE_CALIBRATION
+
+controller:
+  base: C2_MAXPRESSURE_v1
+
+network:
+  id: N1_corridor6
+
+demand:
+  id: OD0_v1
+
+seeds:
+  - 17
+  - 29
+  - 43
+  - 71
+  - 97
+
+fixed_parameters:
+  decision_interval_s: 5.0
+  max_green_s: 60.0
+  hysteresis: 0.0
+  step_length_s: 0.5
+  simulation_end_s: 2400.0
+
+candidates:
+  - id: MP10
+    min_green_s: 10.0
+
+  - id: MP15
+    min_green_s: 15.0
+
+  - id: MP20
+    min_green_s: 20.0
+
+  - id: MP25
+    min_green_s: 25.0
+
+  - id: MP30
+    min_green_s: 30.0
