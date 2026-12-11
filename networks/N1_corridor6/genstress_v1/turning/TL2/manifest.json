@@ -1,0 +1,212 @@
+{
+    "operator": "TurningStressOperator",
+    "version": "1.0-development",
+    "level": "TL2",
+    "stress_value": 1.0,
+    "target": "LEFT",
+    "donor": "THROUGH",
+    "max_transfer_fraction": 0.3,
+    "baseline_count": 720,
+    "generated_count": 720,
+    "baseline_approach_totals": {
+        "E": 120,
+        "N1": 40,
+        "N2": 40,
+        "N3": 40,
+        "N4": 40,
+        "N5": 40,
+        "N6": 40,
+        "S1": 40,
+        "S2": 40,
+        "S3": 40,
+        "S4": 40,
+        "S5": 40,
+        "S6": 40,
+        "W": 120
+    },
+    "generated_approach_totals": {
+        "E": 120,
+        "N1": 40,
+        "N2": 40,
+        "N3": 40,
+        "N4": 40,
+        "N5": 40,
+        "N6": 40,
+        "S1": 40,
+        "S2": 40,
+        "S3": 40,
+        "S4": 40,
+        "S5": 40,
+        "S6": 40,
+        "W": 120
+    },
+    "baseline_approach_movement": {
+        "E": {
+            "LEFT": 18,
+            "THROUGH": 84,
+            "RIGHT": 18
+        },
+        "N1": {
+            "LEFT": 6,
+            "THROUGH": 28,
+            "RIGHT": 6
+        },
+        "N2": {
+            "LEFT": 6,
+            "THROUGH": 28,
+            "RIGHT": 6
+        },
+        "N3": {
+            "LEFT": 6,
+            "THROUGH": 28,
+            "RIGHT": 6
+        },
+        "N4": {
+            "LEFT": 6,
+            "THROUGH": 28,
+            "RIGHT": 6
+        },
+        "N5": {
+            "LEFT": 6,
+            "THROUGH": 28,
+            "RIGHT": 6
+        },
+        "N6": {
+            "LEFT": 6,
+            "THROUGH": 28,
+            "RIGHT": 6
+        },
+        "S1": {
+            "LEFT": 6,
+            "THROUGH": 28,
+            "RIGHT": 6
+        },
+        "S2": {
+            "LEFT": 6,
+            "THROUGH": 28,
+            "RIGHT": 6
+        },
+        "S3": {
+            "LEFT": 6,
+            "THROUGH": 28,
+            "RIGHT": 6
+        },
+        "S4": {
+            "LEFT": 6,
+            "THROUGH": 28,
+            "RIGHT": 6
+        },
+        "S5": {
+            "LEFT": 6,
+            "THROUGH": 28,
+            "RIGHT": 6
+        },
+        "S6": {
+            "LEFT": 6,
+            "THROUGH": 28,
+            "RIGHT": 6
+        },
+        "W": {
+            "LEFT": 18,
+            "THROUGH": 84,
+            "RIGHT": 18
+        }
+    },
+    "generated_approach_movement": {
+        "E": {
+            "LEFT": 43,
+            "THROUGH": 59,
+            "RIGHT": 18
+        },
+        "N1": {
+            "LEFT": 14,
+            "THROUGH": 20,
+            "RIGHT": 6
+        },
+        "N2": {
+            "LEFT": 14,
+            "THROUGH": 20,
+            "RIGHT": 6
+        },
+        "N3": {
+            "LEFT": 14,
+            "THROUGH": 20,
+            "RIGHT": 6
+        },
+        "N4": {
+            "LEFT": 14,
+            "THROUGH": 20,
+            "RIGHT": 6
+        },
+        "N5": {
+            "LEFT": 14,
+            "THROUGH": 20,
+            "RIGHT": 6
+        },
+        "N6": {
+            "LEFT": 14,
+            "THROUGH": 20,
+            "RIGHT": 6
+        },
+        "S1": {
+            "LEFT": 14,
+            "THROUGH": 20,
+            "RIGHT": 6
+        },
+        "S2": {
+            "LEFT": 14,
+            "THROUGH": 20,
+            "RIGHT": 6
+        },
+        "S3": {
+            "LEFT": 14,
+            "THROUGH": 20,
+            "RIGHT": 6
+        },
+        "S4": {
+            "LEFT": 14,
+            "THROUGH": 20,
+            "RIGHT": 6
+        },
+        "S5": {
+            "LEFT": 14,
+            "THROUGH": 20,
+            "RIGHT": 6
+        },
+        "S6": {
+            "LEFT": 14,
+            "THROUGH": 20,
+            "RIGHT": 6
+        },
+        "W": {
+            "LEFT": 43,
+            "THROUGH": 59,
+            "RIGHT": 18
+        }
+    },
+    "transfer_by_approach": {
+        "E": 25,
+        "N1": 8,
+        "N2": 8,
+        "N3": 8,
+        "N4": 8,
+        "N5": 8,
+        "N6": 8,
+        "S1": 8,
+        "S2": 8,
+        "S3": 8,
+        "S4": 8,
+        "S5": 8,
+        "S6": 8,
+        "W": 25
+    },
+    "total_transferred": 146,
+    "total_demand_preserved": true,
+    "approach_totals_preserved": true,
+    "departure_multiset_preserved": true,
+    "active_route_set_preserved": true,
+    "baseline_route_groups": 62,
+    "generated_route_groups": 62,
+    "baseline_sha256": "6c6d1523159ae38a4db2d351b178872d0bf61415c0bc07c980d5a800f9dbad32",
+    "output_sha256": "880a529e8278a8124d408958edf5b1a073f5272cf72e3fd7832a47b8fb1b529e"
+}

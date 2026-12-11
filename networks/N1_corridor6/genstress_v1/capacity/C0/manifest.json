@@ -1,0 +1,70 @@
+{
+    "operator": "CapacityStressOperator",
+    "version": "1.0-development",
+    "mechanism": "localized_speed_restriction",
+    "level": "C0",
+    "stress_value": 0.0,
+    "speed_factor": 1.0,
+    "active": false,
+    "begin_s": 600.0,
+    "end_s": 1800.0,
+    "duration_s": 1200.0,
+    "target_edges": [
+        "J3_J4",
+        "J4_J3"
+    ],
+    "target_lanes": [
+        "J3_J4_0",
+        "J3_J4_1",
+        "J4_J3_0",
+        "J4_J3_1"
+    ],
+    "target_lane_count": 4,
+    "lanes_per_edge": {
+        "J3_J4": 2,
+        "J4_J3": 2
+    },
+    "baseline_speed_mps": 13.89,
+    "baseline_speed_kmh": 50.004000000000005,
+    "stressed_speed_mps": 13.89,
+    "stressed_speed_kmh": 50.004000000000005,
+    "speed_reduction_pct": 0.0,
+    "lane_properties": [
+        {
+            "lane_id": "J3_J4_0",
+            "edge_id": "J3_J4",
+            "speed_mps": 13.89,
+            "speed_kmh": 50.004000000000005,
+            "length_m": 385.6
+        },
+        {
+            "lane_id": "J3_J4_1",
+            "edge_id": "J3_J4",
+            "speed_mps": 13.89,
+            "speed_kmh": 50.004000000000005,
+            "length_m": 385.6
+        },
+        {
+            "lane_id": "J4_J3_0",
+            "edge_id": "J4_J3",
+            "speed_mps": 13.89,
+            "speed_kmh": 50.004000000000005,
+            "length_m": 385.6
+        },
+        {
+            "lane_id": "J4_J3_1",
+            "edge_id": "J4_J3",
+            "speed_mps": 13.89,
+            "speed_kmh": 50.004000000000005,
+            "length_m": 385.6
+        }
+    ],
+    "network_topology_modified": false,
+    "lane_availability_modified": false,
+    "route_set_modified": false,
+    "directionally_symmetric": true,
+    "net_file": "C:\\Users\\usuario\\Documents\\research\\genstress-sumo\\networks\\N1_corridor6\\N1.net.xml",
+    "output_file": "C:\\Users\\usuario\\Documents\\research\\genstress-sumo\\networks\\N1_corridor6\\genstress_v1\\capacity\\C0\\capacity_c0.add.xml",
+    "net_sha256": "b4a9f1ea783c0689f1ab51f27881e3aa90454240cbad95d61f31a76c18762cff",
+    "output_sha256": "4693387cba95fee06d5a32f06c34c5b2957c1155be6412c489f01042a5f2882f"
+}

@@ -1,0 +1,15 @@
+{
+    "operator": "DemandStressOperator",
+    "version": "1.0-development",
+    "level": "D3",
+    "multiplier": 1.45,
+    "mode": "vehicles",
+    "baseline_file": "C:\\Users\\usuario\\Documents\\research\\genstress-sumo\\networks\\N1_corridor6\\demand_od0.rou.xml",
+    "output_file": "C:\\Users\\usuario\\Documents\\research\\genstress-sumo\\networks\\N1_corridor6\\genstress_v1\\demand\\D3\\demand_d3.rou.xml",
+    "baseline_count": 720,
+    "expected_count": 1044,
+    "generated_count": 1044,
+    "route_groups": 62,
+    "baseline_sha256": "6c6d1523159ae38a4db2d351b178872d0bf61415c0bc07c980d5a800f9dbad32",
+    "output_sha256": "994a120d8f1a616c364059253c947c4d5e63f5424b661734d91c750debaa7892"
+}

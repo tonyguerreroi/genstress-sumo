@@ -1,0 +1,37 @@
+{
+    "operator": "AsymmetryStressOperator",
+    "version": "1.0-development",
+    "level": "AW2",
+    "stress_value": -1.0,
+    "max_transfer_fraction": 0.3,
+    "baseline_file": "C:\\Users\\usuario\\Documents\\research\\genstress-sumo\\networks\\N1_corridor6\\demand_od0.rou.xml",
+    "output_file": "C:\\Users\\usuario\\Documents\\research\\genstress-sumo\\networks\\N1_corridor6\\genstress_v1\\asymmetry\\AW2\\demand_aw2.rou.xml",
+    "baseline_count": 720,
+    "generated_count": 720,
+    "transfer_count": 36,
+    "realized_transfer_fraction": 0.3,
+    "donor_direction": "EASTBOUND",
+    "receiver_direction": "WESTBOUND",
+    "baseline_direction_counts": {
+        "EASTBOUND": 120,
+        "WESTBOUND": 120,
+        "OTHER": 480
+    },
+    "generated_direction_counts": {
+        "EASTBOUND": 84,
+        "WESTBOUND": 156,
+        "OTHER": 480
+    },
+    "arterial_total": 240,
+    "eastbound_share": 0.35,
+    "westbound_share": 0.65,
+    "asymmetry_index": -0.3,
+    "total_demand_preserved": true,
+    "departure_multiset_preserved": true,
+    "active_route_set_preserved": true,
+    "other_demand_preserved": true,
+    "baseline_route_groups": 62,
+    "generated_route_groups": 62,
+    "baseline_sha256": "6c6d1523159ae38a4db2d351b178872d0bf61415c0bc07c980d5a800f9dbad32",
+    "output_sha256": "c2de5cef187aaa520c8834e7a55c05541eab1179345d1aa3cf47797b86a7ea0e"
+}

@@ -969,3 +969,235 @@ C3_COORD_MAXPRESSURE_v1.0
 
 Phase 6I status:
 CLOSED AND FROZEN.
+
+
+D26 - GenStress v1 stress-space definition
+
+GenStress v1 is defined as a constrained scenario-stress
+framework applied to the frozen N1/OD0 baseline.
+
+Stress vector:
+
+z = (D, A, T, C, P)
+
+D = total demand intensity stress
+A = directional asymmetry stress
+T = turning-pattern stress
+C = localized capacity stress
+P = temporal demand-pulse stress
+
+GenStress separates stochastic variation from structural
+stress:
+
+scenario = G(S0, z, seed)
+
+where S0 is the frozen baseline and z is the stress vector.
+
+The full stress vector will be retained for analysis.
+No single scalar stress score will replace the vector.
+
+Experimental progression:
+
+1. One-factor-at-a-time stress sweeps.
+2. Compound stress scenarios.
+3. Generative/adversarial scenario search.
+
+Operational failure and performance degradation will be
+treated separately.
+
+Controllers under test remain frozen:
+
+C1_FIXEDTIME_v1
+C2_MAXPRESSURE_v1
+C3_COORD_MAXPRESSURE_v1.0
+
+Status:
+GENSTRESS FORMALIZATION STARTED.
+
+
+D27 - GenStress AsymmetryStressOperator validation
+
+Asymmetry Stress was implemented as directional demand
+redistribution under constant total demand.
+
+Baseline arterial demand:
+
+Eastbound = 120
+Westbound = 120
+Other = 480
+
+Total demand = 720.
+
+Stress levels:
+
+AW2:
+E = 84
+W = 156
+I_A = -0.30
+
+AW1:
+E = 102
+W = 138
+I_A = -0.15
+
+A0:
+E = 120
+W = 120
+I_A = 0.00
+
+AE1:
+E = 138
+W = 102
+I_A = +0.15
+
+AE2:
+E = 156
+W = 84
+I_A = +0.30
+
+All scenarios preserve:
+
+total demand = 720
+arterial demand = 240
+OTHER demand = 480
+exact departure-time multiset
+active route set
+
+OTHER route composition remains exactly unchanged.
+
+Within-direction route composition deviations remain small,
+with maximum observed TVD approximately 0.031.
+
+The corrected implementation uses proportional
+route-preserving transfer and prevents elimination of
+active donor routes.
+
+Status:
+ASYMMETRY STRESS STRUCTURAL VALIDATION PASSED.
+
+
+
+D28 - GenStress TurningStressOperator validation
+
+Turning Stress was implemented as movement redistribution
+within each approach under constant total demand.
+
+Baseline global movement distribution:
+
+LEFT    = 108
+THROUGH = 504
+RIGHT   = 108
+
+Total demand = 720.
+
+Stress scenarios:
+
+TL1:
+LEFT    = 182
+THROUGH = 430
+RIGHT   = 108
+Transferred = 74
+
+TL2:
+LEFT    = 254
+THROUGH = 358
+RIGHT   = 108
+Transferred = 146
+
+TR1:
+LEFT    = 108
+THROUGH = 430
+RIGHT   = 182
+Transferred = 74
+
+TR2:
+LEFT    = 108
+THROUGH = 358
+RIGHT   = 254
+Transferred = 146
+
+All scenarios preserve:
+
+- total demand
+- approach totals
+- exact departure-time multiset
+- active route set
+
+TL and TR families are structurally symmetric.
+
+Status:
+TURNING STRESS STRUCTURAL VALIDATION PASSED.
+
+
+D30 - GenStress CapacityStressOperator validation
+
+Capacity Stress was implemented as a symmetric localized
+speed restriction over the central bidirectional corridor
+segment:
+
+J3_J4
+J4_J3
+
+Affected lanes:
+
+J3_J4_0
+J3_J4_1
+J4_J3_0
+J4_J3_1
+
+Baseline speed:
+
+13.89 m/s
+50.0 km/h
+
+Stress window:
+
+600 <= t < 1800 s
+
+Capacity-stress levels:
+
+C0:
+factor = 1.00
+speed = 50.0 km/h
+
+C1:
+factor = 0.85
+speed = 42.5 km/h
+
+C2:
+factor = 0.70
+speed = 35.0 km/h
+
+C3:
+factor = 0.55
+speed = 27.5 km/h
+
+C4:
+factor = 0.40
+speed = 20.0 km/h
+
+The network topology, route set, and lane availability
+remain unchanged.
+
+The restriction is applied symmetrically in both
+directions.
+
+SUMO smoke validation:
+
+All C0-C4 scenarios loaded successfully.
+720/720 vehicles completed in every scenario.
+No unfinished vehicles.
+No teleports.
+No collisions.
+No SUMO warnings or errors were detected.
+
+TraCI runtime validation confirmed:
+
+- nominal speed before t=600
+- expected stressed speed during the event
+- nominal speed restored after t=1800
+
+for all four target lanes and all five stress levels.
+
+Status:
+CAPACITY STRESS FULLY VALIDATED.

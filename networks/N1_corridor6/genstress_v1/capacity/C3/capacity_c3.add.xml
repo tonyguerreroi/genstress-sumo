@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<additional>
+    <variableSpeedSign id="GS_CAPACITY_C3" lanes="J3_J4_0 J3_J4_1 J4_J3_0 J4_J3_1">
+        <step time="600" speed="7.639500" />
+        <step time="1800" speed="-1" />
+    </variableSpeedSign>
+</additional>

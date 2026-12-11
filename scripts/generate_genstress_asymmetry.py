@@ -1,0 +1,219 @@
+from pathlib import Path
+import argparse
+import sys
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+sys.path.insert(
+    0,
+    str(
+        ROOT
+        / "src"
+    ),
+)
+
+
+from genstress.stress.asymmetry import (
+    generate_asymmetry_stress,
+)
+
+
+SPEC_FILE = (
+    ROOT
+    / "configs"
+    / "genstress"
+    / "genstress_v1.yaml"
+)
+
+
+BASELINE_FILE = (
+    ROOT
+    / "networks"
+    / "N1_corridor6"
+    / "demand_od0.rou.xml"
+)
+
+
+OUTPUT_ROOT = (
+    ROOT
+    / "networks"
+    / "N1_corridor6"
+    / "genstress_v1"
+    / "asymmetry"
+)
+
+
+def load_config():
+
+    with SPEC_FILE.open(
+        encoding="utf-8"
+    ) as file:
+
+        spec = yaml.safe_load(
+            file
+        )
+
+
+    asymmetry = (
+        spec[
+            "genstress"
+        ][
+            "stress_dimensions"
+        ][
+            "asymmetry"
+        ]
+    )
+
+
+    return (
+        asymmetry[
+            "levels"
+        ],
+        float(
+            asymmetry[
+                "max_transfer_fraction"
+            ]
+        ),
+    )
+
+
+def main():
+
+    (
+        levels,
+        max_transfer_fraction,
+    ) = load_config()
+
+
+    parser = argparse.ArgumentParser()
+
+
+    parser.add_argument(
+        "--level",
+        choices=[
+            *levels.keys(),
+            "all",
+        ],
+        default="all",
+    )
+
+
+    args = parser.parse_args()
+
+
+    if args.level == "all":
+
+        selected = levels
+
+    else:
+
+        selected = {
+            args.level:
+                levels[
+                    args.level
+                ]
+        }
+
+
+    print()
+    print("=" * 75)
+    print(
+        "GENSTRESS ASYMMETRY GENERATION"
+    )
+    print("=" * 75)
+
+
+    for (
+        level,
+        stress_value,
+    ) in selected.items():
+
+        output_dir = (
+            OUTPUT_ROOT
+            / level
+        )
+
+
+        output_file = (
+            output_dir
+            / (
+                f"demand_"
+                f"{level.lower()}"
+                f".rou.xml"
+            )
+        )
+
+
+        manifest_file = (
+            output_dir
+            / "manifest.json"
+        )
+
+
+        result = (
+            generate_asymmetry_stress(
+                baseline_file=
+                    BASELINE_FILE,
+
+                output_file=
+                    output_file,
+
+                manifest_file=
+                    manifest_file,
+
+                level=
+                    level,
+
+                stress_value=
+                    float(
+                        stress_value
+                    ),
+
+                max_transfer_fraction=
+                    max_transfer_fraction,
+            )
+        )
+
+
+        print()
+        print(level)
+
+        print(
+            f"Stress value : "
+            f"{float(stress_value):+.2f}"
+        )
+
+        print(
+            f"Vehicles     : "
+            f"{result['generated_count']}"
+        )
+
+        print(
+            f"Transferred  : "
+            f"{result['transfer_count']}"
+        )
+
+        print(
+            "Baseline dirs: "
+            f"{result['baseline_direction_counts']}"
+        )
+
+        print(
+            "Generated dirs: "
+            f"{result['generated_direction_counts']}"
+        )
+
+
+    print()
+    print("=" * 75)
+    print(
+        "GENSTRESS ASYMMETRY GENERATION COMPLETE"
+    )
+    print("=" * 75)
+
+
+if __name__ == "__main__":
+    main()

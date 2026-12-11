@@ -1,0 +1,209 @@
+genstress:
+  version: "1.0-development"
+
+  baseline:
+    network: "N1_corridor6"
+    demand: "OD0_v1"
+
+  stress_dimensions:
+
+    demand:
+      symbol: "D"
+      domain: [0.0, 1.0]
+
+      levels:
+        D0: 0.00
+        D1: 0.25
+        D2: 0.50
+        D3: 0.75
+        D4: 1.00
+
+      multiplier:
+        type: "linear"
+        base: 1.0
+        amplitude: 0.60
+
+
+    asymmetry:
+      symbol: "A"
+      domain: [-1.0, 1.0]
+
+      preserve_total_demand: true
+      preserve_departure_times: true
+
+      max_transfer_fraction: 0.30
+
+      levels:
+        AW2: -1.0
+        AW1: -0.5
+        A0: 0.0
+        AE1: 0.5
+        AE2: 1.0
+
+      direction:
+        negative: "westbound"
+        positive: "eastbound"
+
+      arterial_entry_edges:
+        eastbound: "W_J1"
+        westbound: "E_J6"
+
+
+    turning:
+      symbol: "T"
+      domain: [0.0, 1.0]
+
+      preserve_total_demand: true
+      preserve_approach_totals: true
+      preserve_departure_times: true
+      preserve_active_route_set: true
+
+      donor_movement: "THROUGH"
+      max_transfer_fraction: 0.30
+
+      levels:
+        TL2:
+          stress_value: 1.0
+          target: "LEFT"
+
+        TL1:
+          stress_value: 0.5
+          target: "LEFT"
+
+        T0:
+          stress_value: 0.0
+          target: "NONE"
+
+        TR1:
+          stress_value: 0.5
+          target: "RIGHT"
+
+        TR2:
+          stress_value: 1.0
+          target: "RIGHT"
+
+
+    capacity:
+      symbol: "C"
+      domain: [0.0, 1.0]
+
+      type: "localized_speed_restriction"
+
+      preserve_network_topology: true
+      preserve_lane_availability: true
+      preserve_route_set: true
+      preserve_directional_symmetry: true
+
+      target_edges:
+        - "J3_J4"
+        - "J4_J3"
+
+      target_lanes:
+        - "J3_J4_0"
+        - "J3_J4_1"
+        - "J4_J3_0"
+        - "J4_J3_1"
+
+      event:
+        begin_s: 600
+        end_s: 1800
+
+      levels:
+
+        C0:
+          stress_value: 0.00
+          speed_factor: 1.00
+
+        C1:
+          stress_value: 0.25
+          speed_factor: 0.85
+
+        C2:
+          stress_value: 0.50
+          speed_factor: 0.70
+
+        C3:
+          stress_value: 0.75
+          speed_factor: 0.55
+
+        C4:
+          stress_value: 1.00
+          speed_factor: 0.40
+
+
+    pulse:
+      symbol: "P"
+      domain: [0.0, 1.0]
+
+      type: "temporal_redistribution"
+
+      preserve_total_demand: true
+      preserve_vehicle_ids: true
+      preserve_route_counts: true
+      preserve_active_route_set: true
+      preserve_source_route_support: true
+
+      pulse_window:
+        begin_s: 600
+        end_s: 900
+
+      source_window:
+        begin_s: 900
+        end_s: 1200
+
+      max_shift_fraction: 0.60
+
+      depart_quantum_s: 0.5
+
+      levels:
+        P0:
+          stress_value: 0.00
+
+        P1:
+          stress_value: 0.25
+
+        P2:
+          stress_value: 0.50
+
+        P3:
+          stress_value: 0.75
+
+        P4:
+          stress_value: 1.00
+
+
+  evaluation:
+
+    primary_metric:
+      - "mean_time_loss"
+
+    secondary_metrics:
+      - "p95_time_loss"
+      - "mean_waiting"
+      - "p95_waiting"
+      - "mean_queue"
+      - "p95_queue"
+      - "max_queue"
+      - "recovery_time"
+
+    operational_failure:
+      unfinished_vehicles: true
+      teleports: true
+      collisions: true
+
+
+  experimental_policy:
+
+    stage_1:
+      type: "one_factor_at_a_time"
+
+    stage_2:
+      type: "compound_stress"
+
+    stage_3:
+      type: "generative_adversarial_search"
+
+    controllers_frozen:
+      - "C1_FIXEDTIME_v1"
+      - "C2_MAXPRESSURE_v1"
+      - "C3_COORD_MAXPRESSURE_v1.0"

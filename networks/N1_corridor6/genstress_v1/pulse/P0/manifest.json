@@ -1,0 +1,40 @@
+{
+    "operator": "PulseStressOperator",
+    "version": "1.0-development",
+    "mechanism": "temporal_redistribution",
+    "level": "P0",
+    "stress_value": 0.0,
+    "max_shift_fraction": 0.6,
+    "realized_shift_fraction": 0.0,
+    "baseline_count": 720,
+    "generated_count": 720,
+    "moved_count": 0,
+    "moved_vehicle_ids": [],
+    "pulse_window": {
+        "begin_s": 600.0,
+        "end_s": 900.0,
+        "baseline_count": 180,
+        "generated_count": 180,
+        "baseline_share": 0.25,
+        "generated_share": 0.25,
+        "pulse_factor": 1.0
+    },
+    "source_window": {
+        "begin_s": 900.0,
+        "end_s": 1200.0,
+        "baseline_count": 180,
+        "generated_count": 180,
+        "source_factor": 1.0,
+        "baseline_route_support": 56,
+        "generated_route_support": 56
+    },
+    "depart_quantum_s": 0.5,
+    "vehicle_ids_preserved": true,
+    "route_counts_preserved": true,
+    "active_route_set_preserved": true,
+    "source_route_support_preserved": true,
+    "baseline_route_groups": 62,
+    "generated_route_groups": 62,
+    "baseline_sha256": "6c6d1523159ae38a4db2d351b178872d0bf61415c0bc07c980d5a800f9dbad32",
+    "output_sha256": "6c6d1523159ae38a4db2d351b178872d0bf61415c0bc07c980d5a800f9dbad32"
+}
