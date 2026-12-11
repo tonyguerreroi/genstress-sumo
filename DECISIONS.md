@@ -1201,3 +1201,452 @@ for all four target lanes and all five stress levels.
 
 Status:
 CAPACITY STRESS FULLY VALIDATED.
+
+
+
+
+D31 - GenStress v1 Phase 7B deterministic stress operators freeze
+
+Date: 2026-12-11
+
+Decision
+--------
+
+GenStress v1 Phase 7B is considered structurally and operationally validated.
+
+The deterministic stress model is defined as the five-dimensional vector:
+
+    s = (D, A, T, C, P)
+
+where:
+
+    D = Demand Stress
+    A = Asymmetry Stress
+    T = Turning Stress
+    C = Capacity Stress
+    P = Pulse Stress
+
+Each dimension has been implemented as an independent operator with a defined neutral level, controlled severity progression, explicit invariants, manifests, structural audits, regression tests, and SUMO operational smoke validation.
+
+
+1. Demand Stress Operator
+-------------------------
+
+Purpose:
+
+Modify total demand magnitude while preserving the baseline route structure as closely as defined by the operator.
+
+Levels:
+
+    D0 = 1.00 x baseline = 720 vehicles
+    D1 = 1.15 x baseline = 828 vehicles
+    D2 = 1.30 x baseline = 936 vehicles
+    D3 = 1.45 x baseline = 1044 vehicles
+    D4 = 1.60 x baseline = 1152 vehicles
+
+Neutral level:
+
+    D0
+
+D0 reproduces the baseline demand.
+
+Primary manipulated dimension:
+
+    Total demand magnitude.
+
+
+2. Asymmetry Stress Operator
+----------------------------
+
+Purpose:
+
+Redistribute arterial demand between EASTBOUND and WESTBOUND directions while preserving total demand.
+
+Levels:
+
+    AW2:
+        EASTBOUND = 84
+        WESTBOUND = 156
+        OTHER = 480
+        asymmetry index = -0.30
+
+    AW1:
+        EASTBOUND = 102
+        WESTBOUND = 138
+        OTHER = 480
+        asymmetry index = -0.15
+
+    A0:
+        EASTBOUND = 120
+        WESTBOUND = 120
+        OTHER = 480
+        asymmetry index = 0.00
+
+    AE1:
+        EASTBOUND = 138
+        WESTBOUND = 102
+        OTHER = 480
+        asymmetry index = +0.15
+
+    AE2:
+        EASTBOUND = 156
+        WESTBOUND = 84
+        OTHER = 480
+        asymmetry index = +0.30
+
+Preserved invariants:
+
+    total demand = 720
+    arterial demand = 240
+    OTHER demand = 480
+    exact departure-time multiset
+    active route set
+
+The implementation uses proportional route-preserving transfer and prevents the elimination of active donor routes.
+
+Neutral level:
+
+    A0
+
+Primary manipulated dimension:
+
+    Directional demand balance.
+
+
+3. Turning Stress Operator
+--------------------------
+
+Purpose:
+
+Redistribute movement composition within each approach while preserving total demand and approach totals.
+
+Baseline global movement distribution:
+
+    LEFT = 108
+    THROUGH = 504
+    RIGHT = 108
+
+Levels:
+
+    TL1:
+        LEFT = 182
+        THROUGH = 430
+        RIGHT = 108
+        transferred = 74
+
+    TL2:
+        LEFT = 254
+        THROUGH = 358
+        RIGHT = 108
+        transferred = 146
+
+    T0:
+        LEFT = 108
+        THROUGH = 504
+        RIGHT = 108
+
+    TR1:
+        LEFT = 108
+        THROUGH = 430
+        RIGHT = 182
+        transferred = 74
+
+    TR2:
+        LEFT = 108
+        THROUGH = 358
+        RIGHT = 254
+        transferred = 146
+
+Preserved invariants:
+
+    total demand = 720
+    approach totals
+    exact departure-time multiset
+    active route set
+
+The TL and TR families are structurally symmetric.
+
+Neutral level:
+
+    T0
+
+Primary manipulated dimension:
+
+    LEFT / THROUGH / RIGHT composition.
+
+
+4. Capacity Stress Operator
+---------------------------
+
+Purpose:
+
+Apply a localized and symmetric operational capacity restriction without modifying the network topology, route set, or lane availability.
+
+Mechanism:
+
+    localized speed restriction using SUMO variableSpeedSign
+
+Target segment:
+
+    J3_J4
+    J4_J3
+
+Target lanes:
+
+    J3_J4_0
+    J3_J4_1
+    J4_J3_0
+    J4_J3_1
+
+Baseline speed:
+
+    13.89 m/s
+    50.0 km/h
+
+Stress window:
+
+    600 <= t < 1800 s
+
+Levels:
+
+    C0:
+        speed factor = 1.00
+        speed = 50.0 km/h
+
+    C1:
+        speed factor = 0.85
+        speed = 42.5 km/h
+
+    C2:
+        speed factor = 0.70
+        speed = 35.0 km/h
+
+    C3:
+        speed factor = 0.55
+        speed = 27.5 km/h
+
+    C4:
+        speed factor = 0.40
+        speed = 20.0 km/h
+
+Preserved invariants:
+
+    N1.net.xml unchanged
+    network topology unchanged
+    lane availability unchanged
+    route set unchanged
+    bidirectional symmetry preserved
+
+Runtime validation with TraCI confirmed:
+
+    nominal speed before t = 600 s
+    expected stressed speed during 600-1800 s
+    nominal speed restored after t = 1800 s
+
+Neutral level:
+
+    C0
+
+Primary manipulated dimension:
+
+    Localized operational capacity.
+
+
+5. Pulse Stress Operator
+------------------------
+
+Purpose:
+
+Increase temporal concentration of demand without increasing total demand.
+
+Mechanism:
+
+Vehicles are redistributed from:
+
+    source window = 900-1200 s
+
+into:
+
+    pulse window = 600-900 s
+
+Total demand remains fixed at:
+
+    720 vehicles
+
+Baseline:
+
+    pulse window = 180 vehicles
+    source window = 180 vehicles
+
+Levels:
+
+    P0:
+        moved = 0
+        pulse = 180
+        source = 180
+        pulse factor = 1.00
+        pulse share = 25.00%
+
+    P1:
+        moved = 27
+        pulse = 207
+        source = 153
+        pulse factor = 1.15
+        pulse share = 28.75%
+
+    P2:
+        moved = 54
+        pulse = 234
+        source = 126
+        pulse factor = 1.30
+        pulse share = 32.50%
+
+    P3:
+        moved = 81
+        pulse = 261
+        source = 99
+        pulse factor = 1.45
+        pulse share = 36.25%
+
+    P4:
+        moved = 108
+        pulse = 288
+        source = 72
+        pulse factor = 1.60
+        pulse share = 40.00%
+
+Preserved invariants:
+
+    total demand = 720
+    vehicle IDs
+    global route counts
+    62 active route groups
+    source-window route support
+
+Neutral level:
+
+    P0
+
+Primary manipulated dimension:
+
+    Temporal demand concentration.
+
+
+6. Neutral baseline states
+--------------------------
+
+The neutral GenStress v1 state is defined by:
+
+    D0
+    A0
+    T0
+    C0
+    P0
+
+For demand-based operators where applicable, the neutral scenario reproduces OD0.
+
+The global neutral stress vector is therefore:
+
+    s0 = (D0, A0, T0, C0, P0)
+
+
+7. Validation status
+--------------------
+
+The global Phase 7B audit reported:
+
+    D Demand      : PASS
+    A Asymmetry   : PASS
+    T Turning     : PASS
+    C Capacity    : PASS
+    P Pulse       : PASS
+
+    STRUCTURAL PHASE 7B PASS : True
+    ALL SMOKE TESTS COMPLETE : True
+
+Structural audits include checks for:
+
+    expected level sets
+    vehicle counts
+    route groups
+    departure invariants where applicable
+    active route sets
+    approach totals
+    movement distributions
+    directional symmetry
+    target lane definitions
+    event timing
+    capacity restoration
+    pulse concentration
+    vehicle identity preservation
+    source-window support
+
+Operational SUMO smoke validation is complete for all five dimensions.
+
+The regression suite at Phase 7B closure reports:
+
+    112 passed
+    0 failed
+
+
+8. Global audit artifacts
+-------------------------
+
+The Phase 7B global audit produces:
+
+    results/genstress_phase7b_global_audit.csv
+
+    results/genstress_phase7b_global_audit.json
+
+These artifacts provide machine-readable evidence of the validated state of all deterministic GenStress v1 operators.
+
+
+9. Freeze policy
+----------------
+
+The semantics of the following operators are frozen at the Phase 7B boundary:
+
+    DemandStressOperator
+    AsymmetryStressOperator
+    TurningStressOperator
+    CapacityStressOperator
+    PulseStressOperator
+
+Future phases may compose these operators but should not silently modify:
+
+    level definitions
+    severity mappings
+    target windows
+    target infrastructure
+    invariants
+    neutral states
+    operator semantics
+
+Any semantic modification to these operators requires an explicit version change and a new validation cycle.
+
+
+10. Version-control freeze
+--------------------------
+
+The validated Phase 7B state should be preserved with the annotated Git tag:
+
+    genstress-v1-phase7b
+
+Recommended meaning of the tag:
+
+    GenStress v1 deterministic operators D/A/T/C/P
+    structurally and operationally validated.
+
+This tag constitutes the reproducible reference point for subsequent multidimensional GenStress experiments.
+
+
+Status
+------
+
+PHASE 7B FULLY VALIDATED AND FROZEN.
+
+GenStress v1 deterministic operator basis:
+
+    s = (D, A, T, C, P)
+
+is approved for use in subsequent multidimensional scenario composition and experimental phases.
