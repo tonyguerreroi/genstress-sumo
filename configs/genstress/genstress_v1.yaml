@@ -5,6 +5,166 @@ genstress:
     network: "N1_corridor6"
     demand: "OD0_v1"
 
+
+  composition:
+
+    version: "1.0-development"
+
+    model:
+      name: "GenStressComposer"
+      stress_vector: ["D", "A", "T", "C", "P"]
+
+    # Demand operators are applied sequentially.
+    demand_operator_order:
+      - "D"
+      - "A"
+      - "T"
+      - "P"
+
+    # Capacity is orthogonal to demand transformation.
+    infrastructure_operator:
+      - "C"
+
+    # Always used for scenario IDs, paths and tables.
+    canonical_id_order:
+      - "D"
+      - "A"
+      - "T"
+      - "C"
+      - "P"
+
+    neutral_vector:
+      D: "D0"
+      A: "A0"
+      T: "T0"
+      C: "C0"
+      P: "P0"
+
+    baseline:
+      demand_file: "networks/N1_corridor6/demand_od0.rou.xml"
+      network_file: "networks/N1_corridor6/N1.net.xml"
+
+    output:
+      root: "networks/N1_corridor6/genstress_v1/composed"
+
+    normalized_coordinates:
+
+      D:
+        D0: 0.00
+        D1: 0.25
+        D2: 0.50
+        D3: 0.75
+        D4: 1.00
+
+      A:
+        AW2: -1.00
+        AW1: -0.50
+        A0:   0.00
+        AE1:  0.50
+        AE2:  1.00
+
+      T:
+        TL2: -1.00
+        TL1: -0.50
+        T0:   0.00
+        TR1:  0.50
+        TR2:  1.00
+
+      C:
+        C0: 0.00
+        C1: 0.25
+        C2: 0.50
+        C3: 0.75
+        C4: 1.00
+
+      P:
+        P0: 0.00
+        P1: 0.25
+        P2: 0.50
+        P3: 0.75
+        P4: 1.00
+
+    semantics:
+
+      demand:
+        equation: "multiplier = 1 + 0.60*z_D"
+
+      asymmetry:
+        equation: "I_A = 0.30*z_A"
+        index_definition: "(eastbound-westbound)/(eastbound+westbound)"
+
+      turning:
+        equation: "transfer_fraction = 0.30*abs(z_T)"
+        negative_direction: "LEFT"
+        positive_direction: "RIGHT"
+
+      capacity:
+        equation: "speed_factor = 1 - 0.60*z_C"
+
+      pulse:
+        equation: "shift_fraction = 0.60*z_P"
+
+    invariants:
+
+      global:
+        network_file_immutable: true
+        deterministic_generation: true
+        canonical_operator_order_required: true
+
+      after_D:
+        route_support_preserved: true
+
+      after_A:
+        total_demand_preserved_from_previous_stage: true
+        departure_multiset_preserved_from_previous_stage: true
+        active_route_set_preserved: true
+
+      after_T:
+        total_demand_preserved_from_previous_stage: true
+        approach_totals_preserved_from_previous_stage: true
+        departure_multiset_preserved_from_previous_stage: true
+        active_route_set_preserved: true
+
+      after_P:
+        total_demand_preserved_from_previous_stage: true
+        vehicle_ids_preserved_from_previous_stage: true
+        route_counts_preserved_from_previous_stage: true
+
+      capacity:
+        network_topology_modified: false
+        lane_availability_modified: false
+
+    tolerances:
+
+      floating_point_abs: 1.0e-9
+
+      # Discrete vehicle allocation may make normalized
+      # targets differ slightly from ideal real-valued targets.
+      asymmetry_vehicle_rounding: 1
+
+      turning_vehicle_rounding: 1
+
+    reproducibility:
+
+      require_sha256_trace: true
+      require_stage_trace: true
+      require_canonical_scenario_id: true
+
+      reference_tag:
+        "genstress-v1-phase7b"
+
+
+
+
+
+
+
+
+
+
+
+
+
   stress_dimensions:
 
     demand:
