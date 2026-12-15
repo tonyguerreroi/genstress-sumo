@@ -241,3 +241,282 @@ def test_integration_strict_clean_generation(tmp_path):
     assert result.returncode == 0, result.stdout + result.stderr
     assert "STRICT PASS" in result.stdout
     assert git(root, "status", "--porcelain") == ""
+
+
+
+
+
+
+
+# =========================================================
+# PHASE 7C-4C-1
+# PROVENANCE CONTROL FLOW REGRESSION
+# =========================================================
+
+import json
+from pathlib import Path
+
+import pytest
+
+import genstress.composition.integrity as integrity_module
+
+from genstress.composition.composer import (
+    GenStressComposer,
+)
+
+from genstress.composition.integrity import (
+    GenStressIntegrityAuditor,
+)
+
+
+@pytest.mark.parametrize(
+    "scenario_id",
+    [
+        "D0_A0_T0_C0_P0",
+        "D3_AW1_TL1_C3_P2",
+    ],
+)
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "ordinary",
+        "strict_accept",
+        "strict_reject",
+    ],
+)
+def test_i16_control_flow_regression(
+    tmp_path,
+    monkeypatch,
+    scenario_id,
+    mode,
+):
+
+    project_root = (
+        Path(__file__)
+        .resolve()
+        .parents[1]
+    )
+
+    output_root = (
+        tmp_path
+        / "composed"
+    )
+
+    composer = GenStressComposer(
+        project_root=project_root,
+        output_root=output_root,
+    )
+
+    composer.compose(
+        scenario_id
+    )
+
+    calls = []
+
+    # -----------------------------------------------------
+    # Controlled provenance verifier
+    # -----------------------------------------------------
+
+    def fake_verify_provenance(
+        project_root,
+        provenance,
+    ):
+
+        calls.append(
+            provenance
+        )
+
+        if mode == "strict_reject":
+
+            return [
+                (
+                    "regression_probe",
+                    "Controlled provenance failure",
+                )
+            ]
+
+        return []
+
+    monkeypatch.setattr(
+        integrity_module,
+        "verify_provenance",
+        fake_verify_provenance,
+    )
+
+    auditor = GenStressIntegrityAuditor(
+        project_root=project_root,
+        output_root=output_root,
+    )
+
+    strict = (
+        mode != "ordinary"
+    )
+
+    result = auditor.audit(
+        scenario_id,
+        require_provenance=strict,
+    )
+
+    all_codes = {
+        check.code
+        for check in result.checks
+    }
+
+    failed_codes = {
+        check.code
+        for check in result.failures
+    }
+
+    # -----------------------------------------------------
+    # ORDINARY AUDIT
+    # -----------------------------------------------------
+
+    if mode == "ordinary":
+
+        assert result.passed is True
+
+        assert len(calls) == 0
+
+        assert not any(
+            code.startswith("I16.")
+            for code in all_codes
+        )
+
+    # -----------------------------------------------------
+    # STRICT AUDIT ACCEPTED
+    # -----------------------------------------------------
+
+    elif mode == "strict_accept":
+
+        assert result.passed is True
+
+        assert len(calls) == 1
+
+        assert (
+            "I16.provenance"
+            in all_codes
+        )
+
+        assert (
+            "I16.provenance"
+            not in failed_codes
+        )
+
+    # -----------------------------------------------------
+    # STRICT AUDIT REJECTED
+    # -----------------------------------------------------
+
+    else:
+
+        assert result.passed is False
+
+        assert result.status == "FAIL"
+
+        assert len(calls) == 1
+
+        assert (
+            "I16.regression_probe"
+            in failed_codes
+        )
+
+
+# =========================================================
+# LEGACY SCENARIOS MUST FAIL STRICT PROVENANCE
+# =========================================================
+
+@pytest.mark.parametrize(
+    "scenario_id",
+    [
+        "D0_A0_T0_C0_P0",
+        "D3_AW1_TL1_C3_P2",
+    ],
+)
+def test_i16_legacy_rejected_for_all_scenarios(
+    tmp_path,
+    scenario_id,
+):
+
+    project_root = (
+        Path(__file__)
+        .resolve()
+        .parents[1]
+    )
+
+    output_root = (
+        tmp_path
+        / "composed"
+    )
+
+    composer = GenStressComposer(
+        project_root=project_root,
+        output_root=output_root,
+    )
+
+    generated = composer.compose(
+        scenario_id
+    )
+
+    manifest_file = Path(
+        generated.manifest_file
+    )
+
+    manifest = json.loads(
+        manifest_file.read_text(
+            encoding="utf-8"
+        )
+    )
+
+    # Simulate a legacy manifest.
+
+    manifest.pop(
+        "provenance",
+        None,
+    )
+
+    manifest_file.write_text(
+        json.dumps(
+            manifest,
+            indent=2,
+            sort_keys=True,
+        ) + "\n",
+        encoding="utf-8",
+    )
+
+    auditor = GenStressIntegrityAuditor(
+        project_root=project_root,
+        output_root=output_root,
+    )
+
+    # -----------------------------------------------------
+    # Legacy scenario remains structurally valid.
+    # -----------------------------------------------------
+
+    ordinary = auditor.audit(
+        scenario_id,
+        require_provenance=False,
+    )
+
+    assert ordinary.passed is True
+
+    # -----------------------------------------------------
+    # But strict provenance must reject it.
+    # -----------------------------------------------------
+
+    strict = auditor.audit(
+        scenario_id,
+        require_provenance=True,
+    )
+
+    assert strict.passed is False
+
+    assert strict.status == "FAIL"
+
+    failed_codes = {
+        check.code
+        for check in strict.failures
+    }
+
+    assert (
+        "I16.record"
+        in failed_codes
+    )

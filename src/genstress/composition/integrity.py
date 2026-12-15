@@ -1068,35 +1068,35 @@ class GenStressIntegrityAuditor:
 
 
 
-            # =================================================
-            # I16 - CODE AND CONFIGURATION PROVENANCE
-            # =================================================
+        # =================================================
+        # I16 - CODE AND CONFIGURATION PROVENANCE
+        # =================================================
 
-            if require_provenance:
+        if require_provenance:
 
-                provenance_failures = verify_provenance(
-                    self.project_root,
-                    manifest.get("provenance"),
-                )
+            provenance_failures = verify_provenance(
+                self.project_root,
+                manifest.get("provenance"),
+            )
 
-                if provenance_failures:
+            if provenance_failures:
 
-                    for code, message in provenance_failures:
-
-                        check(
-                            f"I16.{code}",
-                            False,
-                            message,
-                        )
-
-                else:
+                for code, message in provenance_failures:
 
                     check(
-                        "I16.provenance",
-                        True,
-                        "Recorded Git commit, reference tag "
-                        "and historical configuration verified.",
+                        f"I16.{code}",
+                        False,
+                        message,
                     )
+
+            else:
+
+                check(
+                    "I16.provenance",
+                    True,
+                    "Recorded Git commit, reference tag "
+                    "and historical configuration verified.",
+                )
 
 
 
