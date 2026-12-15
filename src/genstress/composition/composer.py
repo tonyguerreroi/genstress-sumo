@@ -39,6 +39,11 @@ from genstress.composition.operators.capacity import (
     apply_capacity_stage,
 )
 
+from genstress.composition.provenance import (
+    ProvenanceError,
+    capture_provenance,
+    require_clean_provenance,
+)
 
 # =========================================================
 # CONSTANTS
@@ -475,6 +480,7 @@ class GenStressComposer:
         scenario,
         *,
         overwrite=False,
+        require_clean_git=False,
     ):
 
         # -------------------------------------------------
@@ -502,6 +508,23 @@ class GenStressComposer:
                 "a canonical scenario ID "
                 "or ScenarioVector."
             )
+
+
+# =================================================
+# CAPTURE GENERATION PROVENANCE
+# =================================================
+
+        provenance = capture_provenance(
+            self.project_root
+        )
+
+        if require_clean_git:
+
+            require_clean_provenance(
+                self.project_root,
+                provenance,
+            )
+
 
         # -------------------------------------------------
         # Workspace
@@ -816,6 +839,38 @@ class GenStressComposer:
                     capacity_result,
             )
         )
+
+
+        # =================================================
+        # FINAL PROVENANCE CONSISTENCY CHECK
+        # =================================================
+
+        if require_clean_git:
+
+            final_provenance = capture_provenance(
+                self.project_root
+            )
+
+            require_clean_provenance(
+                self.project_root,
+                final_provenance,
+            )
+
+            if final_provenance != provenance:
+
+                raise ProvenanceError(
+                    "Repository or configuration provenance "
+                    "changed during scenario generation."
+                )
+
+        # =================================================
+        # ATTACH PROVENANCE TO MANIFEST
+        # =================================================
+
+        manifest["provenance"] = provenance
+
+
+
 
         with manifest_file.open(
             "w",

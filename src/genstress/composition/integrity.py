@@ -13,6 +13,9 @@ from genstress.composition.contract import (
     parse_scenario_id,
 )
 
+from genstress.composition.provenance import (
+    verify_provenance,
+)
 
 # =========================================================
 # CONSTANTS
@@ -314,7 +317,7 @@ class GenStressIntegrityAuditor:
     # AUDIT
     # =====================================================
 
-    def audit(self, scenario_id):
+    def audit(self, scenario_id, *, require_provenance=False, ):
 
         checks = []
 
@@ -1062,5 +1065,40 @@ class GenStressIntegrityAuditor:
                     stage_hashes.get(operator),
                     baseline_hash,
                 )
+
+
+
+            # =================================================
+            # I16 - CODE AND CONFIGURATION PROVENANCE
+            # =================================================
+
+            if require_provenance:
+
+                provenance_failures = verify_provenance(
+                    self.project_root,
+                    manifest.get("provenance"),
+                )
+
+                if provenance_failures:
+
+                    for code, message in provenance_failures:
+
+                        check(
+                            f"I16.{code}",
+                            False,
+                            message,
+                        )
+
+                else:
+
+                    check(
+                        "I16.provenance",
+                        True,
+                        "Recorded Git commit, reference tag "
+                        "and historical configuration verified.",
+                    )
+
+
+
 
         return result()
