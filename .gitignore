@@ -13,3 +13,5 @@ data/interim/*
 data/processed/*
 !data/processed/.gitkeep
 *.log
+# GenStress generated multidimensional scenarios
+/networks/N1_corridor6/genstress_v1/composed/
