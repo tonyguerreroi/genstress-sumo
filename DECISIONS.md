@@ -1650,3 +1650,49 @@ GenStress v1 deterministic operator basis:
     s = (D, A, T, C, P)
 
 is approved for use in subsequent multidimensional scenario composition and experimental phases.
+
+
+
+
+## 2026-12-16 — Global Auditor Hardening and Regression Baseline Update
+
+**Phase:** 7C-4E-1C
+**Status:** Accepted in development mode.
+
+### Decision
+
+Strengthen the GenStress-SUMO global integrity auditor and establish a new minimum regression baseline of 302 automated tests.
+
+### Implementation
+
+- H01: Cross-validation of CSV, JSON and XML evidence.
+- H02: Clean Git working tree requirement for certification mode.
+- H03: Protection against recursive auditor execution.
+- H04: Structural and semantic validation of JUnit reports.
+- H05: Exact identification of fault-injection test cases.
+- H06: Artifact preservation verification, including exceptional execution paths.
+- Addition of 41 automated tests for the global auditor.
+- SHA-256 verification of 21 mandatory evidence files.
+- Increase of the minimum regression baseline from 261 to 302 tests.
+
+### Validation results
+
+| Indicator | Result |
+|---|---|
+| Global auditor tests | 41/41 PASS |
+| Full regression suite | 302/302 PASS |
+| Global acceptance criteria | 15/15 PASS |
+| Regression failures | 0 |
+| Regression errors | 0 |
+| Skipped tests | 0 |
+| Mandatory evidence files | 21 |
+| Evidence hash consistency | PASS |
+| Development acceptance | PASS |
+
+### Scientific rationale
+
+The strengthened validation framework improves experimental traceability, software reliability, evidence consistency and reproducibility. It provides additional safeguards against incomplete, inconsistent or modified validation artifacts.
+
+### Certification status
+
+Development acceptance has been completed. Final certification against a clean and unchanged Git working tree remains pending.
